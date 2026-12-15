@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish Confluence Docs"
+  short_description: "Publish Markdown docs to Confluence pages"
+  default_prompt: "Use $publish-confluence-docs to dry-run publishing this project's confluence_docs Markdown files to existing Confluence pages; publish only when explicitly requested."
