@@ -1,0 +1,1 @@
+Does the plan.md document use Spec IDd delivered against each part of the plan?  If so, how can you be sure that you covered all the Spec IDs?  Please reply with a table listing all Spec Ids and referencing which phase of the plan they are delivered in, for traceability

@@ -1,0 +1,1 @@
+ARe you satisfied that the packaging structure is well designed and a good foundation for the future?  In the backend, the packaging of modules in app/ appear flat. I haven't checked the frontend. I don't want over-engineered abstractions of helpers, but I do want a clear foundation for future expansion. 

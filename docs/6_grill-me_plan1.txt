@@ -1,0 +1,1 @@
+Read docs/intent.md and docs/spec.md and write docs/plan.md with four sections: Files that change, Order of work, Risks, and Proof. Order the work in phases.  Proof lists the unit and end-to-end tests. Don't write any code yet. 

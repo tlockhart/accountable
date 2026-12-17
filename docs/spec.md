@@ -133,17 +133,38 @@ accountable/
   package.json            root scripts: dev, test, seed; frontend is a workspace
   pyproject.toml, uv.lock
   backend/
-    app/ main.py          FastAPI app, mounts /api, creates tables, seeds a new database
-         db.py            SQLAlchemy Core engine, table definitions
-         schemas.py       Pydantic request and response models
-         routes/          organizations.py contacts.py deals.py activities.py pipeline.py dashboard.py
-         services/        stage changes, probability rules, timelines, dashboard queries
-         seed.py          sample data, also run by `npm run seed`
-    tests/                pytest
+    app/
+      main.py             FastAPI app, mounts each feature's router under /api, creates tables, seeds a new database
+      core/               config.py (ACCOUNTABLE_DB), db.py (engine, foreign-key pragma), errors.py, dates.py
+      crm/
+        organizations/    tables.py, schemas.py, service.py, router.py
+        contacts/         same four files
+        deals/            same four files; stage and probability rules, move logic
+        activities/       same four files; timelines
+      pipeline/           router.py, service.py (board queries)
+      dashboard/          router.py, service.py (SQL queries)
+      seed/               sample data, also run by `npm run seed`
+    tests/                pytest, mirroring the app folders
   frontend/               React, TypeScript, Vite
-    src/ api/ components/ pages/ styles/
+    src/
+      app/                router, providers, layout shell and sidebar
+      shared/             ui/ (table, drawer, dialog, badges, states), lib/ (money and date formatters), api/ (client), styles/ (brand tokens, fonts)
+      features/
+        organizations/    api.ts, components/, pages/
+        contacts/         same
+        deals/            same
+        activities/       same (timeline, log-activity drawer)
+        pipeline/         board, cards, drag logic
+        dashboard/        charts, panels
   e2e/                    Playwright Test
 ```
+
+**Structure rules.** Code is grouped by feature, not by technical layer, so a new area (for example ERP) is a new folder beside `crm/`.
+
+- A feature may import from `core/` (backend) or `shared/` (frontend). It reaches another feature only through that feature's public module (`router`/`service` on the backend, `index.ts` on the frontend).
+- Code moves into `core/` or `shared/` only when a second feature needs it. No repositories, interfaces or base classes.
+- Each backend feature owns its own tables (`tables.py`) and Pydantic models (`schemas.py`). The engine and metadata live in `core/db.py`.
+- Each frontend feature owns its API calls and TanStack Query hooks (`api.ts`), its components and its pages. Tests sit beside the code.
 
 - The Vite dev server proxies `/api` to the backend, so the browser sees one address. `npm run dev` starts both.
 - The database path comes from an environment variable (`ACCOUNTABLE_DB`), which the tests set.
