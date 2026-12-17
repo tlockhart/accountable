@@ -1,6 +1,6 @@
 This project will use the following high level technical stack:
 
-1. Node.js 26, the current LTS (24 or later works) / TypeScript for the frontend, using React and Vite, in `frontend/`
+1. Node.js, the latest LTS (currently 26) / TypeScript for the frontend, using React and Vite, in `frontend/`
 2. Python 3.12 for the backend using uv, with FastAPI, in `backend/`, with `pyproject.toml` and `uv.lock` at the repo root
 
 The frontend gets its data from the backend's JSON API. The backend keeps the data in a local SQLite database file, using SQLAlchemy Core with no raw SQL, and fills it with the sample data when the database is new.
@@ -21,6 +21,8 @@ Testing will cover:
 
 1. Unit tests for the frontend, using Vitest
 2. Unit tests for the backend, using pytest
-3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`) with the installed Google Chrome. They start the app themselves, so `npm test` needs nothing else running.
+3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`). They run in every supported browser: Google Chrome and Microsoft Edge (the installed browsers), Firefox, and WebKit as the engine behind Safari. They start the app themselves, so `npm test` needs nothing else running.
+
+Supported browsers are current versions of Chrome, Safari, Firefox and Edge. WebKit in Playwright is not Safari itself, so Safari (and Edge) also get the hands-on check described in `docs/intent.md`.
 
 The tests use a database of their own, so running them never changes your data.

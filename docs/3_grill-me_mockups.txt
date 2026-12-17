@@ -1,0 +1,1 @@
+Make three different mockups of the MVP's dashboard and pipeline as HTML files in docs/mockups/, following spec.md and the brand skill.  Take a screenshot of each with Playwright and save it beside the HTML.

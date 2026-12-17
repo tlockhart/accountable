@@ -1,0 +1,1 @@
+Read docs/intent.md and write docs/spec.md with the requirments and the design for the MVP. Use the brank skill.  List any concerns at the top.

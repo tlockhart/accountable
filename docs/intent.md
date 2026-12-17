@@ -15,7 +15,7 @@ Accountable is a business management system: a sales CRM that will grow into a f
 - An organization detail page shows its linked contacts, deals and a timeline of activities from its linked deals and its contacts, newest first.
 - **Contacts**: the people we deal with, including leads and customers, with a filter by status. Open one to see their organization and a timeline of the activities linked directly to them.
 - **Deals**: the potential sales, with each one's stage, value and close date, and a filter by stage. Open one to see its details and its timeline. A deal still open after its expected close date stands out, in the table and on its pipeline card.
-- **Pipeline**: the deals as cards on a board, one column per stage. Drag a card to another column to change the deal's stage, or within a column to change its place; a card can be dropped anywhere in a column, and it stays where it was dropped. A new deal can be added straight into a column, at that stage. The board shows the total value and expected revenue of the deals still open, each column shows its own, and the figures change as soon as a card moves.
+- **Pipeline**: the deals as cards on a board, one column per stage. Drag a card to another column to change the deal's stage, or within a column to change its place; a card can be dropped anywhere in a column, and it stays where it was dropped. A new deal can be added straight into a column, at that stage. The board shows the total value and expected revenue of the deals still open, each column shows its own, and the figures change as soon as a card moves. Each column shows 50 cards at a time, with paging for the rest.
 
 Every table has a search box, columns you can sort by clicking their headings, pages of 50 rows, a way to add a new record, and edit and delete on each row. That's how we add a new deal, a new lead or a new customer. Deleting asks first, and says what will happen to the records linked to the one being deleted.
 
@@ -79,9 +79,11 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 
 ## Confirmed decisions
 
-- Deleting an organization, contact or deal asks for confirmation and preserves the other records. It removes only the selected record's links: the organization is cleared from linked contacts and deals, the contact is cleared from linked deals and activities, and the deal is cleared from linked activities.
-- Contacts left without an organization by an organization's deletion are the only exception to the rule that a contact needs one. They must be given an organization the next time they're edited.
+- Deleting an organization, contact or deal asks for confirmation and says what will happen to the linked records.
+- An organization that has contacts can't be deleted. The app says so and asks for those contacts to be moved to another organization or deleted first. Deleting an organization with no contacts clears it from its deals.
+- Deleting a contact clears it from linked deals and activities.
+- Deleting a deal also deletes all of its activities, including notes and stage-change entries.
 - A deal moved to Won or Lost keeps its entered close date. If it has no close date, the app sets it to today's date.
 - The dashboard defaults to the current calendar year, with presets for other periods.
-- Default close probabilities are 10% for New, 25% for Qualified, 50% for Proposal, 75% for Negotiation, 100% for Won and 0% for Lost.
+- Default close probabilities are 5% for New, 20% for Qualified, 40% for Proposal, 70% for Negotiation, 100% for Won and 0% for Lost.
 - An activity logged from a deal appears in that deal's timeline and the organization timeline. An organization's timeline also shows activities logged on its contacts. A contact's timeline shows only activities linked directly to that contact.
