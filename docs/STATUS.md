@@ -1,3 +1,3 @@
-The project has not yet started.
+The project has not yet started. The MVP intent has been clarified for deletion behavior, close dates, stage probabilities, dashboard period and organization timelines. A follow-up interview then added data rules (required fields, validation, duplicate warnings), activity linking and timeline scope, read-only stage-change entries, follow-up handling, dashboard period presets and won-date revenue, pagination, browser support, and scale/speed targets.
 
 Brand guidance has been moved from `docs/BRAND.md` to the project skill `.agents/skills/brand/SKILL.md`.

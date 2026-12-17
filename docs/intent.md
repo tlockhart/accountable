@@ -10,22 +10,31 @@ Accountable is a business management system: a sales CRM that will grow into a f
 
 ### Five sections
 
-- **Dashboard**, the landing page: how sales are going at a glance. Deals won and revenue won month by month, the open pipeline and its expected revenue (each deal's value times its probability of close), a sales funnel showing how much value reaches each stage, recent activity, and the follow-ups that are coming up or overdue. It should be visually stunning, with at least a line chart, a bar chart and a visual of the pipeline. Which figures each one shows, and how, is the designer's call.
-- **Organizations**: the companies we do business with. Open one to see its contacts and deals.
-- **Contacts**: the people we deal with, including leads and customers, with a filter by status. Open one to see their organization and a timeline of everything that has happened with them.
-- **Deals**: the potential sales, with each one's stage, value and close date. Open one to see its details and its timeline. A deal still open after its expected close date stands out, in the table and on its pipeline card.
+- **Dashboard**, the landing page: how sales are going at a glance. Deals won and revenue won month by month, the open pipeline and its expected revenue (each deal's value times its probability of close), a sales funnel showing how much value reaches each stage, recent activity, and the follow-ups that are coming up (due in the next 30 days) or overdue. It should be visually stunning, with at least a line chart, a bar chart and a visual of the pipeline. Which figures each one shows, and how, is the designer's call. The dashboard shows the current calendar year by default, and offers period presets such as this month, this quarter, this year, last 12 months and last year. A won deal counts toward the month it was moved to Won, not its close date.
+- **Organizations**: the companies we do business with. Open one to see its contacts and deals, and to add a new contact or deal already linked to it.
+- An organization detail page shows its linked contacts, deals and a timeline of activities from its linked deals and its contacts, newest first.
+- **Contacts**: the people we deal with, including leads and customers, with a filter by status. Open one to see their organization and a timeline of the activities linked directly to them.
+- **Deals**: the potential sales, with each one's stage, value and close date, and a filter by stage. Open one to see its details and its timeline. A deal still open after its expected close date stands out, in the table and on its pipeline card.
 - **Pipeline**: the deals as cards on a board, one column per stage. Drag a card to another column to change the deal's stage, or within a column to change its place; a card can be dropped anywhere in a column, and it stays where it was dropped. A new deal can be added straight into a column, at that stage. The board shows the total value and expected revenue of the deals still open, each column shows its own, and the figures change as soon as a card moves.
 
-Every table has a search box, columns you can sort by clicking their headings, a way to add a new record, and edit and delete on each row. That's how we add a new deal, a new lead or a new customer. Deleting asks first, and says what will happen to the records linked to the one being deleted.
+Every table has a search box, columns you can sort by clicking their headings, pages of 50 rows, a way to add a new record, and edit and delete on each row. That's how we add a new deal, a new lead or a new customer. Deleting asks first, and says what will happen to the records linked to the one being deleted.
 
-From any contact or deal you can log an activity (a note, call or email) and give it a follow-up date. A follow-up shows on the dashboard as a task until it's marked done. Activities can be edited and deleted too. When a deal moves to another stage, including Won or Lost, an entry such as "Moved from Proposal to Negotiation" appears in its timeline and in the dashboard's recent activity by itself.
+From any contact or deal you can log an activity (a note, call or email) and give it a follow-up date. A follow-up shows on the dashboard as a task until it's marked done, either from the dashboard or in the activity's edit form. Activities can be edited and deleted too. When a deal moves to another stage, including Won or Lost, an entry such as "Moved from Proposal to Negotiation" appears in its timeline and in the dashboard's recent activity by itself. These stage-change entries are read-only: they can't be edited or deleted. Timelines are ordered by when each activity happened, newest first.
 
 ### Four kinds of record
 
 - **Organization**: a company we do business with. Name, website, industry and notes. An organization has many contacts and many deals.
 - **Contact**: a person we deal with. Name, email, phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads.
 - **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes.
-- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done.
+- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the deal it relates to, the contact it relates to, or both, a description and when it happened, and optionally a follow-up date and whether it's done.
+
+The usual stage probabilities are: New 5%, Qualified 20%, Proposal 40%, Negotiation 70%, Won 100%, and Lost 0%. Moving a deal to Won or Lost sets its close date to today only when the close date is blank. The date a deal is moved to Won is recorded, for the dashboard. A Won or Lost deal moved back to an open stage keeps its close date, and stands out as late if that date is in the past.
+
+### Data rules
+
+- Required fields: an organization's name, a contact's name and organization, and a deal's name. Everything else is optional. A new deal with no stage chosen starts at New.
+- A deal's main contact must belong to the deal's organization; the contact picker only lists people at the chosen organization.
+- Forms check that emails are valid, websites are URLs, deal values aren't negative, and probabilities are whole numbers from 0 to 100. They warn, without blocking, about a duplicate organization name or a duplicate contact email.
 
 ### Sample data
 
@@ -46,6 +55,8 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 - It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use.
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch.
+- It works in current versions of Chrome, Edge, Firefox and Safari.
+- It stays fast with up to about 10,000 records of each kind.
 - Not in the MVP: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
 
 ## Success criteria
@@ -57,9 +68,20 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 5. An activity or follow-up logged on a contact or deal appears in its timeline, newest first, and so does an entry for each change of stage. Follow-ups show on the dashboard as upcoming or overdue until they're marked done.
 6. The dashboard's figures match the data, and they reflect a deal marked won or a new follow-up.
 7. Every screen is sharp, modern and professional, and follows the brand. The dashboard is visually stunning, with a line chart, a bar chart and a visual of the pipeline.
-8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console. Passing tests is necessary, but it isn't enough.
+8. Forms enforce the data rules above: required fields, valid emails and websites, no negative values, probabilities from 0 to 100, a deal's contact from its organization, and warnings about duplicates.
+9. With about 10,000 records of each kind, every screen loads and every action responds within about a second.
+10. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console, in Chrome, Edge, Firefox and Safari. Passing tests is necessary, but it isn't enough.
 
 ## Open questions
 
 - Sign-in, several people sharing the same data, and a record of who did what are for a later intent.
 - Making Accountable available to people beyond the computer it runs on is for later too.
+
+## Confirmed decisions
+
+- Deleting an organization, contact or deal asks for confirmation and preserves the other records. It removes only the selected record's links: the organization is cleared from linked contacts and deals, the contact is cleared from linked deals and activities, and the deal is cleared from linked activities.
+- Contacts left without an organization by an organization's deletion are the only exception to the rule that a contact needs one. They must be given an organization the next time they're edited.
+- A deal moved to Won or Lost keeps its entered close date. If it has no close date, the app sets it to today's date.
+- The dashboard defaults to the current calendar year, with presets for other periods.
+- Default close probabilities are 10% for New, 25% for Qualified, 50% for Proposal, 75% for Negotiation, 100% for Won and 0% for Lost.
+- An activity logged from a deal appears in that deal's timeline and the organization timeline. An organization's timeline also shows activities logged on its contacts. A contact's timeline shows only activities linked directly to that contact.
