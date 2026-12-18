@@ -21,7 +21,7 @@ Testing will cover:
 
 1. Unit tests for the frontend, using Vitest
 2. Unit tests for the backend, using pytest
-3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`). They run in every supported browser: Google Chrome and Microsoft Edge (the installed browsers), Firefox, and WebKit as the engine behind Safari. They start the app themselves, so `npm test` needs nothing else running.
+3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`). They run in every supported browser: Google Chrome and Microsoft Edge (the installed browsers), Firefox, and WebKit as the engine behind Safari. They start the app themselves, so `npm test` needs nothing else running. Where Chrome or Edge aren't installed, set `ACCOUNTABLE_E2E_BUNDLED_CHROMIUM=1` to run those two projects on Playwright's Chromium.
 
 Supported browsers are current versions of Chrome, Safari, Firefox and Edge. WebKit in Playwright is not Safari itself, so Safari (and Edge) also get the hands-on check described in `docs/intent.md`.
 

@@ -1,0 +1,204 @@
+.pipeline-ribbon {
+  display: flex;
+  gap: 3px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pipeline-ribbon > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pipeline-ribbon > div.on-dark {
+  color: #fff;
+}
+.pipeline-ribbon .mono {
+  font-weight: 400;
+}
+.pipeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.pipeline-legend b {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.board-col {
+  --c: var(--muted);
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  padding: 12px 10px 4px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.board-col.is-over {
+  background: var(--hover);
+}
+.board-col h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  font-size: 14px;
+}
+.board-col h2 i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--c);
+  flex: none;
+}
+.board-col h2 .count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+}
+.board-col .totals {
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.board-col .add-deal {
+  align-self: flex-start;
+  padding: 2px 0 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--cerulean);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.board-col .cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 60px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.board-col .cards-empty {
+  padding: 16px 4px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.board-col .pager {
+  padding: 10px 0 8px;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.board-col .pager .btn {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.deal-card {
+  --c: var(--muted);
+  position: relative;
+  padding: 10px 12px 10px 18px;
+  background: var(--panel);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(7, 59, 76, 0.12);
+  cursor: grab;
+  touch-action: manipulation;
+  transition: box-shadow 0.15s;
+}
+.deal-card::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--c);
+}
+.deal-card:focus-visible {
+  outline: 2px solid var(--cerulean);
+}
+.deal-card.is-dragging {
+  opacity: 0.4;
+}
+.deal-card.is-overlay {
+  cursor: grabbing;
+  box-shadow: 0 6px 18px rgba(7, 59, 76, 0.25);
+}
+.deal-card .deal-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.deal-card .deal-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.deal-card .deal-name a:hover {
+  text-decoration: underline;
+}
+.deal-card .deal-org {
+  font-size: 12px;
+  color: var(--muted);
+}
+.deal-card .deal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.deal-card .deal-row .mono {
+  font-family: var(--mono);
+}
+.deal-card .move-stage {
+  width: 100%;
+  margin-top: 8px;
+  padding: 3px 4px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--page);
+  border: 0;
+  border-radius: 6px;
+}
+
+.board-skeleton {
+  height: 320px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal-card {
+    transition: none !important;
+  }
+}

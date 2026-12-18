@@ -4,10 +4,10 @@ Source: `docs/intent.md`. Stack: `docs/TECH_STACK.md`. Look and feel: the `brand
 
 ## Concerns
 
-All the concerns raised on the first draft are settled. This is what was decided, and where it shows up in the spec. One small point is still open.
+All the concerns raised on the first draft are settled. This is what was decided, and where it shows up in the spec.
 
 1. **Stage probabilities.** New 5%, Qualified 20%, Proposal 40%, Negotiation 70%, Won 100%, Lost 0%, as now in `intent.md`.
-2. **Deleting an organization.** An organization that has contacts can't be deleted; the app says so. So every contact always has an organization, and deleting an organization with no contacts only clears it from its deals.
+2. **Deleting an organization.** An organization that has contacts can't be deleted; the app says so. So every contact always has an organization, and deleting an organization with no contacts only clears it from its deals (and clears the contact on any of those deals).
 3. **Deleting a deal** deletes all of its activities too: notes, calls, emails and stage-change entries. The confirmation gives the count.
 4. **Organization timeline.** An activity appears once, even when it is linked to both a deal and a contact of that organization.
 5. **Won month.** The dashboard counts a won deal in the month of its `won_at` date. Sample won deals get a `won_at`. Leaving Won clears it; returning to Won sets it again.
@@ -59,7 +59,8 @@ Rules:
 - **Expected revenue:** value × probability ÷ 100. "Open" deals are those not in Won or Lost.
 - **Deleting** asks first, and the message gives counts: for example "Deleting Acme Ltd clears it from 3 deals. Nothing else is deleted." The rules:
   - **Organization:** blocked while it has contacts. The message reads "Acme Ltd has 4 contacts. Move or delete them first," and lists them with links. With no contacts, deleting clears the organization from its deals.
-  - **Contact:** clears it from linked deals (main contact) and linked activities.
+  - **Contact:** clears it from linked deals (main contact) and from activities that also belong to a deal. Activities linked only to this contact (no deal) are deleted with it, and the message gives their count.
+  - **Changing a contact's organization** clears that contact from the deals that use it, because a deal's contact must belong to its organization. The edit asks first and says how many deals are affected.
   - **Deal:** deletes the deal and all of its activities, including stage-change entries. The message gives the count, for example "Deleting Website redesign also deletes its 7 activities."
 
 ### Tables
@@ -178,7 +179,8 @@ All IDs are integers. Money is stored as whole cents in an integer column. Dates
 organizations(id, name, website, industry, notes, created_at, updated_at)
 
 contacts(id, name, email, phone, job_title,
-         organization_id -> organizations  NOT NULL ON DELETE RESTRICT, CHECK in (lead, qualified, customer), created_at, updated_at)
+         organization_id -> organizations  NOT NULL ON DELETE RESTRICT,
+         status TEXT NOT NULL DEFAULT 'lead' CHECK in (lead, qualified, customer), created_at, updated_at)
 
 deals(id, name,
       organization_id -> organizations  ON DELETE SET NULL,
@@ -205,7 +207,7 @@ activities(id,
 
 ### API
 
-JSON under `/api`. Errors use a consistent shape `{ "detail": "...", "fields": { "email": "..." } }` with status 422 for validation and 404 for a missing record.
+JSON under `/api`. Money is always whole cents (`value_cents`, `total_value`, `expected_revenue`); the frontend formats it as dollars. Errors use a consistent shape `{ "detail": "...", "fields": { "email": "..." } }` with status 422 for validation and 404 for a missing record.
 
 | Method and path | Purpose |
 |---|---|

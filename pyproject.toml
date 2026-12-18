@@ -1,0 +1,24 @@
+[project]
+name = "accountable"
+version = "0.1.0"
+description = "Accountable: a small CRM with a sales pipeline and dashboard"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "sqlalchemy>=2.0.50,<=2.0.52",
+    "pydantic>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+
+[tool.uv]
+package = false

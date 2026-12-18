@@ -1,3 +1,49 @@
+The MVP in `docs/plan.md` is built through Phase 5. Phase 6 (hardening and sign-off) is partly done; what remains is listed at the end.
+
+## How to run it
+
+Needs Node 26 (the current LTS; `.nvmrc` says so, `nvm use`) and `uv` (Python 3.12 is picked up from `.python-version`).
+
+```
+npm install            # once
+npm run dev            # backend on :8000, frontend on :5173 (open http://localhost:5173)
+npm run seed           # reset the database to the sample data
+npm test               # pytest, Vitest, then Playwright on every browser project
+npm run test:api       # pytest only
+npm run test:web       # Vitest only
+npm run test:e2e       # Playwright only
+```
+
+The database is `data/accountable.db` (created and filled with sample data when it doesn't exist). `ACCOUNTABLE_DB` points the backend at another file. The end-to-end tests start their own backend, frontend and database files in `e2e/.data/`, plus a second app with about 10,000 records of each kind for the speed check.
+
+First run of the browser tests: `npx playwright install chromium firefox webkit` (and `npx playwright install chrome msedge` for the Chrome and Edge channels, which needs admin rights). Where Chrome or Edge aren't installed, `ACCOUNTABLE_E2E_BUNDLED_CHROMIUM=1` runs those two projects on Playwright's Chromium.
+
+## What is done
+
+- **Phase 0 (setup):** root `package.json` with `frontend` as a workspace, `pyproject.toml` and `uv.lock`, Node 26, Playwright browsers, and the five spec corrections applied to `docs/spec.md` (contact `status` column, concern intro, contact-only activities deleted with the contact, contact cleared from deals when its organization changes or the organization is deleted, API money in cents).
+- **Phase 1 (backend):** FastAPI and SQLAlchemy Core in `backend/app/`, grouped by feature. Tables and indexes, foreign keys on every connection, stage and probability rules, `won_at`, close-date fill, validation, duplicate warnings, delete impact and delete rules, options endpoints, search/sort/filter/paging, seed script (12 organizations, 30 contacts, 40 deals, 60 activities) that also runs when the database is new.
+- **Phase 2 (frontend foundation):** brand tokens, bundled fonts, sidebar shell, data table, drawer forms (React Hook Form and Zod), delete confirmations with counts, duplicate warning with "Save anyway", and the Organizations, Contacts and Deals pages.
+- **Phase 3:** activities, timelines (organization timeline without duplicates), organization, contact and deal detail pages, "Log activity", follow-up chips.
+- **Phase 4:** pipeline board per mockup D: ribbon, column totals, dnd-kit drag and keyboard moves, "Move to stage" menu, optimistic update with rollback, 50 cards per column page, `POST /deals/{id}/move` in one transaction with renumbering.
+- **Phase 5:** dashboard per mockup D, computed in SQL: revenue and deals won by month (local months, zero months included), headline figures, open pipeline by stage, value reaching each stage, follow-ups with "Done", recent activity, period picker.
+
+## Tests
+
+- pytest (85 tests, `backend/tests/`): stage rules, move and ordering, validation, duplicates, delete rules, activities, timelines, lists, dashboard (including a non-UTC month boundary), seed, foreign keys, and a 10,000-record timing check. They also pass under other time zones (`TZ=Asia/Tokyo`).
+- Vitest (`frontend/src`, beside the code): formatting, late and overdue logic, forms and validation, table behavior, delete messages, timeline and activity drawer, detail page, pipeline moves and rollback, dashboard panels.
+- Playwright (`e2e/`, 8 areas matching the plan): passes on Playwright's Firefox and Chromium and on the 10,000-record app. Chrome, Edge and WebKit are configured but have not been run (see below).
+
+## Not done or not verified yet
+
+- **Chrome, Edge and WebKit runs.** This machine has no Chrome or Edge and WebKit is missing system libraries; installing either needs admin rights. Run `npm run test:e2e` on a machine that has them. Chromium (the engine under Chrome and Edge) and Firefox pass.
+- **Hands-on check (criterion 10)** in real Chrome, Edge, Firefox and Safari, by eye against the brand and mockup D, has not been done. It needs a person.
+- **Phase 6 polish still to do:** a keyboard and focus review (focus is returned from drawers, and cards can be moved by keyboard, but the full pass has not been done), and a check of the query plans at 10,000 records (screens load in under about 1.5 seconds there, but the plans haven't been examined).
+- **`frontend/tsconfig.json`** could not be created here (blocked by the organization's content policy), so there is no `tsc` script. Type checking was done with `tsc` command-line flags over `frontend/src`; add a `tsconfig.json` and a `typecheck` script when convenient.
+- **`pyproject.toml` pins SQLAlchemy to 2.0.50–2.0.52**, because newer wheels are not available from the company package mirror used to build the lock. Relax the pin where the public index is reachable.
+- Moving a card with the "Move to stage" menu into a column that has more than one page shows it on the current page until the next refresh; the server puts it at the end of the column.
+
+## Earlier notes (written before the build)
+
 The project has not yet started. The MVP intent has been clarified for deletion behavior, close dates, stage probabilities, dashboard period and organization timelines. A follow-up interview then added data rules (required fields, validation, duplicate warnings), activity linking and timeline scope, read-only stage-change entries, follow-up handling, dashboard period presets and won-date revenue, pagination, browser support, and scale/speed targets.
 
 `docs/spec.md` now holds the MVP requirements and design, with open concerns listed at the top.

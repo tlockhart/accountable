@@ -1,0 +1,188 @@
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: start;
+  min-width: 1100px;
+}
+.dash-main,
+.dash-side {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.dash-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.dash-panel .chart {
+  width: 100%;
+}
+.period-picker {
+  width: auto;
+  font: inherit;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.tile {
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.tile-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.tile-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+.tile-won {
+  background: var(--sea-green);
+}
+.tile-revenue {
+  background: var(--marigold);
+}
+.tile-open {
+  background: var(--coral);
+}
+.tile-expected {
+  background: var(--cerulean);
+  color: #fff;
+}
+
+.stage-bars,
+.followup-list,
+.recent-list,
+.funnel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stage-bars {
+  display: grid;
+  gap: 14px;
+}
+.stage-bar-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+}
+.stage-bar-head span:first-child {
+  font-weight: 600;
+}
+.stage-bar-head .mono {
+  margin-left: auto;
+}
+.stage-bar-track {
+  margin-top: 5px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--hover);
+  overflow: hidden;
+}
+.stage-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+}
+
+.funnel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.funnel-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0;
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  min-width: 0;
+  overflow: hidden;
+}
+.funnel-segment .mono {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.followup-group + .followup-group {
+  margin-top: 16px;
+}
+.followup-group h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.followup-group h3.overdue-title {
+  color: var(--raspberry-text);
+}
+.followup-list,
+.recent-list {
+  display: grid;
+  gap: 10px;
+}
+.followup-list li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+.followup-text,
+.recent-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.overdue-tag {
+  color: var(--raspberry-text);
+}
+.small {
+  font-size: 12.5px;
+}
+.error-text {
+  color: var(--raspberry-text);
+}
+.recent-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.kind-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  background: var(--hover);
+}
+.kind-stage_change {
+  background: var(--cerulean);
+  color: #fff;
+}
+.kind-label {
+  font-weight: 600;
+}

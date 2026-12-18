@@ -1,0 +1,72 @@
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}
+.timeline-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+  color: var(--ink);
+}
+.timeline-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.timeline-body p {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.timeline-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--hover);
+  color: var(--ink);
+}
+.chip.overdue {
+  background: var(--raspberry);
+  color: #fff;
+}
+.chip.done {
+  background: #c9f4e7;
+}
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.checkbox-field label {
+  margin: 0;
+}
+.link-list-empty {
+  color: var(--muted);
+  margin: 0;
+}
