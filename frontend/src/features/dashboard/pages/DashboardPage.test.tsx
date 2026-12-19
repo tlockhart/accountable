@@ -75,7 +75,7 @@ describe("DashboardPage", () => {
     await screen.findByText("US$60,000", { selector: ".tile-value" });
     expect(tile("Deals won").getByText("3")).toBeInTheDocument();
     expect(tile("Revenue won").getByText("US$60,000")).toBeInTheDocument();
-    expect(tile("Open pipeline").getByText("US$95,000")).toBeInTheDocument();
+    expect(tile("Open pipeline value").getByText("US$95,000")).toBeInTheDocument();
     expect(tile("Expected revenue").getByText("US$31,000")).toBeInTheDocument();
 
     const pipeline = within(screen.getByRole("region", { name: "Open pipeline by stage" }));
@@ -101,7 +101,7 @@ describe("DashboardPage", () => {
     await panel.findByText("Send revised quote");
     expect(panel.getByRole("heading", { name: "Overdue" })).toBeInTheDocument();
     expect(panel.getByRole("heading", { name: "Coming up" })).toBeInTheDocument();
-    expect(panel.getByText("Overdue", { selector: "strong" })).toBeInTheDocument();
+    expect(panel.getByText(/Overdue/, { selector: "strong" })).toBeInTheDocument();
     expect(panel.getByText("Call back about contract")).toBeInTheDocument();
   });
 

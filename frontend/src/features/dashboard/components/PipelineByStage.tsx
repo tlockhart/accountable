@@ -16,7 +16,6 @@ export function PipelineByStage({ data }: { data?: Dashboard }) {
             <div className="stage-bar-head">
               <span>{STAGE_LABEL[r.stage]}</span>
               <span className="muted">{plural(r.count, "deal")}</span>
-              <span className="mono">{formatMoney(r.value_cents)}</span>
             </div>
             <div className="stage-bar-track">
               <div
@@ -24,6 +23,7 @@ export function PipelineByStage({ data }: { data?: Dashboard }) {
                 style={{ width: `${(r.value_cents / max) * 100}%`, background: STAGE_COLOR[r.stage] }}
               />
             </div>
+            <div className="stage-bar-value mono">{formatMoney(r.value_cents)}</div>
           </li>
         ))}
       </ul>

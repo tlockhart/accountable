@@ -13,8 +13,8 @@ export function DealsWonChart({ data }: { data?: Dashboard }) {
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={points} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke="#e1e9ec" />
-            <XAxis dataKey="label" tickLine={false} axisLine={false} />
-            <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tickFormatter={(v: string) => String(v).slice(0, 1)} tick={{ fontSize: 9, fill: "#4f6b76" }} />
+            <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#4f6b76" }} />
             <Tooltip
               cursor={{ fill: "#f0f4f5" }}
               formatter={(v) => [String(v), "Deals won"]}

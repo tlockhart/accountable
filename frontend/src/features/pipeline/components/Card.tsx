@@ -41,14 +41,11 @@ export function CardView({ deal, onMove, overlay }: CardViewProps) {
         <div className="deal-org">{deal.organization_name}</div>
       )}
       <div className="deal-row">
-        <span className="mono">{formatMoney(deal.value_cents)}</span>
-        <span className="mono">{deal.probability}%</span>
+        <span className="mono">
+          {formatMoney(deal.value_cents)} · {deal.probability}%
+        </span>
+        {deal.close_date && <CloseDate deal={deal} />}
       </div>
-      {deal.close_date && (
-        <div className="deal-row">
-          <CloseDate deal={deal} />
-        </div>
-      )}
       {onMove && (
         <select
           className="move-stage"

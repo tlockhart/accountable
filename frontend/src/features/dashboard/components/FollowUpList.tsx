@@ -34,14 +34,12 @@ export function FollowUpList({ title, items, overdue = false, empty }: Props) {
             <li key={a.id}>
               <div className="followup-text">
                 <span>{a.description}</span>
-                <span className="small muted">
-                  {overdue && <strong className="overdue-tag">Overdue</strong>}
-                  {overdue && " · "}
-                  {a.follow_up_on && formatDate(a.follow_up_on)}
-                  {a.follow_up_on && relatedTo(a) && " · "}
-                  {relatedTo(a)}
-                </span>
+                <span className="small muted">{relatedTo(a)}</span>
               </div>
+              <span className={`followup-due small${overdue ? " overdue-tag" : " muted"}`}>
+                {overdue && <strong>Overdue · </strong>}
+                {a.follow_up_on && formatDate(a.follow_up_on)}
+              </span>
               <button
                 type="button"
                 className="btn ghost"

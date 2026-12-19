@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test";
+import { chromium, defineConfig, devices, webkit, type BrowserType } from "@playwright/test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,14 +18,40 @@ const backend = (port: number) =>
   `uv run --directory backend uvicorn app.main:app --port ${port} --log-level warning`;
 const frontend = "npm run dev --workspace frontend";
 
-// Chrome and Edge are the installed browsers. Where they aren't installed (such as a CI box),
-// ACCOUNTABLE_E2E_BUNDLED_CHROMIUM=1 runs those two projects on Playwright's own Chromium.
-const channel = (name: string) => (process.env.ACCOUNTABLE_E2E_BUNDLED_CHROMIUM ? {} : { channel: name });
+// Chrome and Edge are the installed browsers. Where one isn't installed, that project runs on
+// Playwright's own Chromium instead. A browser that can't start at all (WebKit without its system
+// libraries, for example) is left out. Either way a warning is printed, and
+// ACCOUNTABLE_E2E_STRICT=1 turns the warning into an error, for CI where all four must run.
+const strict = !!process.env.ACCOUNTABLE_E2E_STRICT;
+
+async function canLaunch(type: BrowserType, channel?: string): Promise<boolean> {
+  try {
+    const browser = await type.launch(channel ? { channel } : {});
+    await browser.close();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function unavailable(message: string): void {
+  if (strict) throw new Error(`${message} (ACCOUNTABLE_E2E_STRICT is set)`);
+  console.warn(`\n[e2e] WARNING: ${message}\n`);
+}
+
+const chromeOk = await canLaunch(chromium, "chrome");
+const edgeOk = await canLaunch(chromium, "msedge");
+const webkitOk = await canLaunch(webkit);
+if (!chromeOk) unavailable("Google Chrome isn't installed; the chrome project runs on Playwright's Chromium");
+if (!edgeOk) unavailable("Microsoft Edge isn't installed; the edge project runs on Playwright's Chromium");
+if (!webkitOk) unavailable("WebKit can't start on this machine (run `npx playwright install-deps`); the webkit project is skipped");
+
+const skipped = [...(webkitOk ? [] : ["webkit"]), ...(process.env.ACCOUNTABLE_E2E_SKIP ?? "").split(",").map((s) => s.trim())];
 
 // Each browser project runs the same specs against the app's own database.
 const browsers = [
-  { name: "chrome", use: { ...devices["Desktop Chrome"], ...channel("chrome") } },
-  { name: "edge", use: { ...devices["Desktop Edge"], ...channel("msedge") } },
+  { name: "chrome", use: { ...devices["Desktop Chrome"], ...(chromeOk ? { channel: "chrome" } : {}) } },
+  { name: "edge", use: { ...devices["Desktop Edge"], ...(edgeOk ? { channel: "msedge" } : {}) } },
   { name: "firefox", use: { ...devices["Desktop Firefox"] } },
   { name: "webkit", use: { ...devices["Desktop Safari"] } },
 ].map((p) => ({
@@ -47,7 +73,7 @@ export default defineConfig({
   outputDir: "../test-results",
   use: { baseURL: `http://127.0.0.1:${E2E.web}`, trace: "retain-on-failure" },
   projects: [
-    ...browsers,
+    ...browsers.filter((b) => !skipped.includes(b.name)),
     {
       name: "scale",
       testMatch: /scale\.spec\.ts/,

@@ -6,7 +6,7 @@
   "workspaces": ["frontend"],
   "engines": { "node": ">=26" },
   "scripts": {
-    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev": "node scripts/dev.mjs",
     "dev:api": "uv run --directory backend uvicorn app.main:app --reload --port 8000",
     "dev:web": "npm run dev --workspace frontend",
     "seed": "uv run --directory backend python -m app.seed",

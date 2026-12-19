@@ -127,7 +127,7 @@ test.describe("follow-ups and dashboard (criteria 5, 6)", () => {
     await expect(page.getByRole("group", { name: "Deals won" })).toContainText(String(wonDeals.total));
     const dash = await api.get<{ open_pipeline_value_cents: number }>("/dashboard?period=this_year");
     const dollars = Math.round(dash.open_pipeline_value_cents / 100).toLocaleString("en-US");
-    await expect(page.getByRole("group", { name: "Open pipeline" })).toContainText(`US$${dollars}`);
+    await expect(page.getByRole("group", { name: "Open pipeline value" })).toContainText(`US$${dollars}`);
 
     await page.getByLabel("Period").selectOption("last_year");
     await expect(page.getByRole("group", { name: "Deals won" })).toContainText("0");

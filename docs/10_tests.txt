@@ -1,0 +1,8 @@
+Make sure npm test runs all the unit and end-to-end tests and fails if any fail.  Add it to AGENTS.md, run it, fix failures until it passes, and show me the output.
+
+Start the app, use Playwright to compare it with the chosen mockup, and fix what differs, Show me the screenshots.
+
+Run the command, open the app and check the success criteria in intent.md
+
+run "npm run test"
+run "npm run dev"

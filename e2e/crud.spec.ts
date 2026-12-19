@@ -58,12 +58,13 @@ test.describe("organizations (criteria 2, 8)", () => {
 
   test("sorts both ways", async ({ page }) => {
     await page.goto("/organizations");
+    await expect(page.locator("tbody tr")).toHaveCount(12);
     const names = () => page.locator("tbody tr td:first-child").allInnerTexts();
     const header = page.getByRole("button", { name: /^Name/ });
     expect((await names())[0]).toBe("Brightline Dental");
     await header.click();
     await expect(page.getByRole("columnheader", { name: /Name/ })).toHaveAttribute("aria-sort", "descending");
-    expect((await names())[0]).toBe("Tidewater Health");
+    await expect(page.locator("tbody tr td:first-child").first()).toHaveText("Tidewater Health");
     await page.getByRole("button", { name: /^Open value/ }).click();
     await expect(page.getByRole("columnheader", { name: /Open value/ })).toHaveAttribute("aria-sort", "ascending");
   });

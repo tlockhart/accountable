@@ -6,7 +6,7 @@ Needs Node 26 (the current LTS; `.nvmrc` says so, `nvm use`) and `uv` (Python 3.
 
 ```
 npm install            # once
-npm run dev            # backend on :8000, frontend on :5173 (open http://localhost:5173)
+npm run dev            # starts both and prints the address to open (usually http://localhost:5173)
 npm run seed           # reset the database to the sample data
 npm test               # pytest, Vitest, then Playwright on every browser project
 npm run test:api       # pytest only
@@ -16,7 +16,7 @@ npm run test:e2e       # Playwright only
 
 The database is `data/accountable.db` (created and filled with sample data when it doesn't exist). `ACCOUNTABLE_DB` points the backend at another file. The end-to-end tests start their own backend, frontend and database files in `e2e/.data/`, plus a second app with about 10,000 records of each kind for the speed check.
 
-First run of the browser tests: `npx playwright install chromium firefox webkit` (and `npx playwright install chrome msedge` for the Chrome and Edge channels, which needs admin rights). Where Chrome or Edge aren't installed, `ACCOUNTABLE_E2E_BUNDLED_CHROMIUM=1` runs those two projects on Playwright's Chromium.
+First run of the browser tests: `npx playwright install chromium firefox webkit` (and `npx playwright install chrome msedge` for the Chrome and Edge channels, which needs admin rights). The Playwright config checks which browsers can start. A missing Chrome or Edge runs on Playwright's Chromium instead, and a WebKit that can't start (missing system libraries) is skipped; each prints an `[e2e] WARNING`. Set `ACCOUNTABLE_E2E_STRICT=1` to make those errors, for CI where all four must run. The tests use ports 8100, 5273, 8200 and 5274, so stop any other test run first.
 
 ## What is done
 
@@ -35,7 +35,7 @@ First run of the browser tests: `npx playwright install chromium firefox webkit`
 
 ## Not done or not verified yet
 
-- **Chrome, Edge and WebKit runs.** This machine has no Chrome or Edge and WebKit is missing system libraries; installing either needs admin rights. Run `npm run test:e2e` on a machine that has them. Chromium (the engine under Chrome and Edge) and Firefox pass.
+- **Chrome, Edge and WebKit runs.** This machine has no Chrome or Edge and WebKit is missing system libraries, so `npm test` runs those projects on Playwright's Chromium (Chrome, Edge) and skips WebKit, with warnings. Run it with `ACCOUNTABLE_E2E_STRICT=1` on a machine that has all four. Chromium (the engine under Chrome and Edge) and Firefox pass.
 - **Hands-on check (criterion 10)** in real Chrome, Edge, Firefox and Safari, by eye against the brand and mockup D, has not been done. It needs a person.
 - **Phase 6 polish still to do:** a keyboard and focus review (focus is returned from drawers, and cards can be moved by keyboard, but the full pass has not been done), and a check of the query plans at 10,000 records (screens load in under about 1.5 seconds there, but the plans haven't been examined).
 - **`frontend/tsconfig.json`** could not be created here (blocked by the organization's content policy), so there is no `tsc` script. Type checking was done with `tsc` command-line flags over `frontend/src`; add a `tsconfig.json` and a `typecheck` script when convenient.
