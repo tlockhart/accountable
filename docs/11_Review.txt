@@ -13,3 +13,10 @@ Please record the issues in status.md. Fix them all including the nits, and then
 
 git add .
 git commit -m "Deploy: reviewed fixes"
+git log --oneline -7
+git push
+
+git checkout main
+
+git merge mvp
+git branch -d mvp
