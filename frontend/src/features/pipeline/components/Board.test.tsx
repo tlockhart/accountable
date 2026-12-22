@@ -95,9 +95,13 @@ describe("Pipeline board", () => {
     response.columns[1].expected_revenue = 250_000;
     let release: () => void = () => {};
     const gate = new Promise<void>((resolve) => (release = resolve));
+    let moved = false;
     const { calls } = mockApi({
-      "GET /pipeline": base(),
-      "POST /deals/1/move": { deal: deal(1, "qualified"), ...response },
+      "GET /pipeline": () => (moved ? response : base()),
+      "POST /deals/1/move": () => {
+        moved = true;
+        return { deal: deal(1, "qualified"), ...response };
+      },
     });
     const instant = globalThis.fetch;
     vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>

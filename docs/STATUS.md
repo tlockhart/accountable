@@ -2,7 +2,7 @@ The MVP in `docs/plan.md` is built through Phase 5. Phase 6 (hardening and sign-
 
 ## How to run it
 
-Needs Node 26 (the current LTS; `.nvmrc` says so, `nvm use`) and `uv` (Python 3.12 is picked up from `.python-version`).
+Needs Node 22 or later (26, the current LTS, is recommended; `.nvmrc` says so, `nvm use`) and `uv` (Python 3.12 is picked up from `.python-version`).
 
 ```
 npm install            # once
@@ -29,9 +29,21 @@ First run of the browser tests: `npx playwright install chromium firefox webkit`
 
 ## Tests
 
-- pytest (85 tests, `backend/tests/`): stage rules, move and ordering, validation, duplicates, delete rules, activities, timelines, lists, dashboard (including a non-UTC month boundary), seed, foreign keys, and a 10,000-record timing check. They also pass under other time zones (`TZ=Asia/Tokyo`).
+- pytest (86 tests, `backend/tests/`): stage rules, move and ordering, validation, duplicates, delete rules, activities, timelines, lists, dashboard (including a non-UTC month boundary), seed, foreign keys, and a 10,000-record timing check. They also pass under other time zones (`TZ=Asia/Tokyo`).
 - Vitest (`frontend/src`, beside the code): formatting, late and overdue logic, forms and validation, table behavior, delete messages, timeline and activity drawer, detail page, pipeline moves and rollback, dashboard panels.
 - Playwright (`e2e/`, 8 areas matching the plan): passes on Playwright's Firefox and Chromium and on the 10,000-record app. Chrome, Edge and WebKit are configured but have not been run (see below).
+
+## Review findings (branch `mvp` against `main`, per `docs/REVIEW.md`)
+
+No Important findings. Seven nits, all fixed:
+
+1. Duplicate warnings return 409 until `confirm_duplicate: true` is sent; `docs/spec.md` now says so.
+2. Expected revenue rounded differently per deal and per stage total. Both now round half up per deal (in SQL for the board totals), so totals equal the sum of the deals.
+3. Deleting an organization now updates `updated_at` on the deals it clears.
+4. After a move succeeds, the pipeline board and its cached card pages are refetched so other pages of a column show the server order and the totals match.
+5. `package.json` `engines` is Node 22 or later (the dev machine has 22); the spec, `docs/TECH_STACK.md` and this file say the same, and Node 26 stays recommended via `.nvmrc`.
+6. Added regression tests for the half-up rounding and for `updated_at` changing when an organization delete clears deals.
+7. The second review also noted the totals-not-refetched point; covered by fix 4.
 
 ## Not done or not verified yet
 
@@ -40,7 +52,7 @@ First run of the browser tests: `npx playwright install chromium firefox webkit`
 - **Phase 6 polish still to do:** a keyboard and focus review (focus is returned from drawers, and cards can be moved by keyboard, but the full pass has not been done), and a check of the query plans at 10,000 records (screens load in under about 1.5 seconds there, but the plans haven't been examined).
 - **`frontend/tsconfig.json`** could not be created here (blocked by the organization's content policy), so there is no `tsc` script. Type checking was done with `tsc` command-line flags over `frontend/src`; add a `tsconfig.json` and a `typecheck` script when convenient.
 - **`pyproject.toml` pins SQLAlchemy to 2.0.50–2.0.52**, because newer wheels are not available from the company package mirror used to build the lock. Relax the pin where the public index is reachable.
-- Moving a card with the "Move to stage" menu into a column that has more than one page shows it on the current page until the next refresh; the server puts it at the end of the column.
+- Moving a card with the "Move to stage" menu into a column that has more than one page shows it on the current page until the cards refetch; the server puts it at the end of the column.
 
 ## Earlier notes (written before the build)
 

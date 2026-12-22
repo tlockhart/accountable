@@ -115,6 +115,7 @@ export function useMoveDeal() {
             items: page.items.map((d) => (d.id === deal.id ? deal : d)),
           },
       );
+      client.invalidateQueries({ queryKey: ["pipeline"] });
       client.invalidateQueries({
         predicate: (query) => query.queryKey[0] !== "pipeline",
       });

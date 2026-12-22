@@ -1,6 +1,6 @@
 This project will use the following high level technical stack:
 
-1. Node.js, the latest LTS (currently 26) / TypeScript for the frontend, using React and Vite, in `frontend/`
+1. Node.js 22 or later, the latest LTS (currently 26) recommended / TypeScript for the frontend, using React and Vite, in `frontend/`
 2. Python 3.12 for the backend using uv, with FastAPI, in `backend/`, with `pyproject.toml` and `uv.lock` at the repo root
 
 The frontend gets its data from the backend's JSON API. The backend keeps the data in a local SQLite database file, using SQLAlchemy Core with no raw SQL, and fills it with the sample data when the database is new.

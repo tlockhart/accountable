@@ -162,7 +162,7 @@ def delete_organization(conn: Connection, org_id: int) -> None:
         )
     # A deal's contact must belong to its organization, so clear it as well.
     conn.execute(
-        update(deals).where(deals.c.organization_id == org_id).values(contact_id=None)
+        update(deals).where(deals.c.organization_id == org_id).values(contact_id=None, updated_at=dates.utc_now())
     )
     conn.execute(delete(orgs).where(orgs.c.id == org_id))
 

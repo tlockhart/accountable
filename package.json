@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "workspaces": ["frontend"],
-  "engines": { "node": ">=26" },
+  "engines": { "node": ">=22" },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:api": "uv run --directory backend uvicorn app.main:app --reload --port 8000",

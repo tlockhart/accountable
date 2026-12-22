@@ -15,7 +15,7 @@ def board_totals(conn: Connection) -> dict:
             deals.c.stage,
             func.count().label("count"),
             func.sum(deals.c.value_cents).label("value"),
-            func.sum(deals.c.value_cents * deals.c.probability).label("weighted"),
+            func.sum((deals.c.value_cents * deals.c.probability + 50) // 100).label("expected"),
         ).group_by(deals.c.stage)
     ).mappings()
     by_stage = {r["stage"]: r for r in rows}
@@ -27,7 +27,7 @@ def board_totals(conn: Connection) -> dict:
                 "stage": stage,
                 "count": r["count"] if r else 0,
                 "total_value": int(r["value"]) if r else 0,
-                "expected_revenue": round((r["weighted"] or 0) / 100) if r else 0,
+                "expected_revenue": int(r["expected"] or 0) if r else 0,
             }
         )
     open_columns = [c for c in columns if c["stage"] in OPEN_STAGES]

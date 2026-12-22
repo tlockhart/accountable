@@ -26,7 +26,7 @@ def is_late(stage: str, close_date: date | None, today: date) -> bool:
 
 
 def expected_revenue_cents(value_cents: int, probability: int) -> int:
-    return round(value_cents * probability / 100)
+    return (value_cents * probability + 50) // 100
 
 
 def stage_effects(

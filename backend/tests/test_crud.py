@@ -1,7 +1,9 @@
+from datetime import datetime
+
 import pytest
 from sqlalchemy import text
 
-from app.core import db
+from app.core import dates, db
 
 
 def test_foreign_keys_are_enabled():
@@ -99,13 +101,16 @@ def test_organization_with_contacts_cannot_be_deleted(client, api):
 
 
 def test_organization_without_contacts_is_cleared_from_its_deals(client, api):
+    dates.set_now(datetime(2026, 3, 1, 9, 0))
     org = api.org()
     deal = api.deal(organization_id=org["id"])
     impact = client.get(f"/api/organizations/{org['id']}/delete-impact").json()
     assert not impact["blocked"] and impact["deals_count"] == 1
+    dates.set_now(datetime(2026, 3, 2, 9, 0))
     assert client.delete(f"/api/organizations/{org['id']}").status_code == 204
     got = client.get(f"/api/deals/{deal['id']}").json()
     assert got["organization_id"] is None and got["contact_id"] is None
+    assert got["updated_at"] > deal["updated_at"]
 
 
 def test_deleting_a_contact_clears_deals_and_activities(client, api):

@@ -17,7 +17,7 @@ All the concerns raised on the first draft are settled. This is what was decided
 9. **Keyboard and menu routes for moving a deal.** Cards can be moved by keyboard, and each card has a "Move to stage" menu that uses the same move request as a drag. See Pipeline and the API table.
 10. **Money** shows as `US$48,000`; charts abbreviate to `US$48k`.
 11. **Dates.** Local date for "late", "overdue" and "this month". Activity times are stored in UTC and shown in local time.
-12. **Node.** Use the latest Node LTS, currently 26. (The installed Node here is 22, so it needs upgrading.)
+12. **Node.** Node 22 or later is required (`engines` in `package.json`); the latest LTS, currently 26, is recommended and is what `.nvmrc` selects.
 13. **Search** matches names, plus email on contacts and industry on organizations, case-insensitive "contains".
 
 Nothing is open.
@@ -212,7 +212,7 @@ JSON under `/api`. Money is always whole cents (`value_cents`, `total_value`, `e
 | Method and path | Purpose |
 |---|---|
 | `GET /organizations`, `/contacts`, `/deals` | List. Query: `q`, `sort`, `order`, `page`, `page_size` (default 50), plus `status` (contacts) and `stage` (deals). Returns `{ items, total, page, page_size }`. |
-| `POST` the same paths | Create. Returns the record and any duplicate `warnings`. Sending `confirm_duplicate: true` saves despite warnings. |
+| `POST` the same paths | Create. A possible duplicate returns 409 with `warnings` and saves nothing; sending `confirm_duplicate: true` saves it, and the record comes back with the `warnings`. |
 | `GET /{kind}/{id}` | One record with its related records and counts. |
 | `PATCH /{kind}/{id}` | Edit. A stage change here follows the same rules as a drag. |
 | `GET /{kind}/{id}/delete-impact` | Counts shown in the delete confirmation. |

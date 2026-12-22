@@ -53,3 +53,8 @@ def test_late_only_for_open_stages_with_a_past_close_date():
 def test_expected_revenue_is_value_times_probability():
     assert expected_revenue_cents(4_800_000, 40) == 1_920_000
     assert expected_revenue_cents(0, 70) == 0
+
+
+def test_expected_revenue_rounds_half_a_cent_up():
+    assert expected_revenue_cents(50, 1) == 1
+    assert expected_revenue_cents(149, 1) == 1
