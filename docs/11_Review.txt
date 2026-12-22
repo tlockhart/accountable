@@ -12,4 +12,4 @@ Review this branch against main with docs/REVIEW.md. Report only, skip style.
 Please record the issues in status.md. Fix them all including the nits, and then test again.
 
 git add .
-git commit -m "
+git commit -m "Deploy: reviewed fixes"
