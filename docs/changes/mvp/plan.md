@@ -1,6 +1,6 @@
 # Plan: the Accountable MVP
 
-Source: `docs/intent.md`, `docs/spec.md`. Stack: `docs/TECH_STACK.md`. No code is written yet; this is the plan for it.
+Source: `docs/changes/mvp/intent.md`, `docs/spec.md`. Stack: `docs/TECH_STACK.md`. No code is written yet; this is the plan for it.
 
 ## Files that change
 
@@ -151,7 +151,7 @@ Someone uses the app end to end the way a salesperson would, in Chrome, Edge, Fi
 
 ## Traceability
 
-C1–C13 are the numbered concerns in `docs/spec.md`. SC1–SC10 are the success criteria in `docs/intent.md`. P0–P6 are the phases in Order of work.
+C1–C13 are the numbered concerns in the original MVP spec. SC1–SC10 are the success criteria in `docs/changes/mvp/intent.md`. P0–P6 are the phases in Order of work.
 
 | ID | Subject | Delivered in |
 |---|---|---|

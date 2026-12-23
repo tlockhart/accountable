@@ -1,26 +1,14 @@
-# Spec: the Accountable MVP
+# Spec: Accountable
 
-Source: `docs/intent.md`. Stack: `docs/TECH_STACK.md`. Look and feel: the `brand` skill (`.agents/skills/brand/SKILL.md`).
+## Purpose and scope
 
-## Concerns
+A small business keeps track of its customers and sales in spreadsheets, inboxes and people's heads. Nobody can see at a glance which companies they deal with, who their contacts are, what's in the sales pipeline, what happened last with a customer or what needs doing next.
 
-All the concerns raised on the first draft are settled. This is what was decided, and where it shows up in the spec.
+Accountable is a sales CRM for one person, running on their own computer. It is the first step toward a business management system, including ERP. It covers the everyday CRM essentials in a sharp, modern and professional interface.
 
-1. **Stage probabilities.** New 5%, Qualified 20%, Proposal 40%, Negotiation 70%, Won 100%, Lost 0%, as now in `intent.md`.
-2. **Deleting an organization.** An organization that has contacts can't be deleted; the app says so. So every contact always has an organization, and deleting an organization with no contacts only clears it from its deals (and clears the contact on any of those deals).
-3. **Deleting a deal** deletes all of its activities too: notes, calls, emails and stage-change entries. The confirmation gives the count.
-4. **Organization timeline.** An activity appears once, even when it is linked to both a deal and a contact of that organization.
-5. **Won month.** The dashboard counts a won deal in the month of its `won_at` date. Sample won deals get a `won_at`. Leaving Won clears it; returning to Won sets it again.
-6. **10,000 records.** Everything loads 50 records at a time and the rest is reached by paging, in tables and in each pipeline column. Search, sort, filter and paging run on the server, and the dashboard is computed in SQL. Column and board totals cover every deal.
-7. **Browsers.** Chrome, Edge, Firefox and Safari are supported. Playwright runs Chrome and Edge (installed), Firefox and WebKit (the engine behind Safari). `TECH_STACK.md` is updated. Safari and Edge also get the hands-on check.
-8. **Stage colors.** Open stages use Cerulean, Marigold, Coral and Sea Green; Won uses a darker Sea Green and Lost a grey tint of Midnight. Raspberry stays for late, errors and delete.
-9. **Keyboard and menu routes for moving a deal.** Cards can be moved by keyboard, and each card has a "Move to stage" menu that uses the same move request as a drag. See Pipeline and the API table.
-10. **Money** shows as `US$48,000`; charts abbreviate to `US$48k`.
-11. **Dates.** Local date for "late", "overdue" and "this month". Activity times are stored in UTC and shown in local time.
-12. **Node.** Node 22 or later is required (`engines` in `package.json`); the latest LTS, currently 26, is recommended and is what `.nvmrc` selects.
-13. **Search** matches names, plus email on contacts and industry on organizations, case-insensitive "contains".
+The product does not yet include sign-in, user accounts or multiple users; dark mode or a phone layout; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; configurable pipeline stages; or data import and export.
 
-Nothing is open.
+Stack: `docs/TECH_STACK.md`. Look and feel: the `brand` skill (`.agents/skills/brand/SKILL.md`).
 
 ## Requirements
 
@@ -38,7 +26,7 @@ A left sidebar lists Dashboard, Organizations, Contacts, Deals and Pipeline. The
 
 ### Records
 
-Field rules come from `intent.md`; this is the working form.
+The records and their fields are:
 
 | Record | Fields | Required |
 |---|---|---|
@@ -58,7 +46,7 @@ Rules:
 - **Late deal:** a deal in New, Qualified, Proposal or Negotiation whose close date is before today.
 - **Expected revenue:** value × probability ÷ 100. "Open" deals are those not in Won or Lost.
 - **Deleting** asks first, and the message gives counts: for example "Deleting Acme Ltd clears it from 3 deals. Nothing else is deleted." The rules:
-  - **Organization:** blocked while it has contacts. The message reads "Acme Ltd has 4 contacts. Move or delete them first," and lists them with links. With no contacts, deleting clears the organization from its deals.
+  - **Organization:** blocked while it has contacts. The message reads "Acme Ltd has 4 contacts. Move or delete them first," and lists them with links. With no contacts, deleting clears the organization and contact from its deals.
   - **Contact:** clears it from linked deals (main contact) and from activities that also belong to a deal. Activities linked only to this contact (no deal) are deleted with it, and the message gives their count.
   - **Changing a contact's organization** clears that contact from the deals that use it, because a deal's contact must belong to its organization. The edit asks first and says how many deals are affected.
   - **Deal:** deletes the deal and all of its activities, including stage-change entries. The message gives the count, for example "Deleting Website redesign also deletes its 7 activities."
@@ -66,6 +54,8 @@ Rules:
 ### Tables
 
 Organizations, Contacts and Deals each have a table with: a search box, sortable column headings (click to sort, click again to reverse, an arrow shows the order), 50 rows per page with a pager showing "1–50 of 312", an "Add" button, and Edit and Delete on each row. Contacts add a status filter; Deals add a stage filter. Rows open the detail page. Adding and editing happen in a side drawer so the table stays in view.
+
+Search matches names, plus contact email and organization industry, using case-insensitive "contains". Search, sort, filters and paging run on the server.
 
 | Table | Columns |
 |---|---|
@@ -91,6 +81,7 @@ A late deal's close date is shown in Raspberry with the word "Late" beside it, s
 ### Pipeline
 
 - One column per stage: New, Qualified, Proposal, Negotiation, Won, Lost. Each column header shows the stage, deal count, total value and expected revenue. Above the board, a ribbon shows each stage's share of total value in its stage color, with open total value and open expected revenue beneath it. Columns and cards follow the Mockup B kanban style (`docs/mockups/mockup-d-combined.html`): a color marker beside the stage name and on each card's left edge, and "+ Add deal" as a text button under the column header.
+- Column and board totals cover all deals, not just the visible cards.
 - A card shows the deal name, organization, value, probability, close date, and a "Late" marker where it applies.
 - Drag a card to another column or to any place in its own or another column. The card keeps the place it was dropped after a refresh. The stage change, the new probability, the timeline entry and all totals update at once, and are saved in the background. If saving fails, the card returns to its old place and an error message appears.
 - Each column has an "Add deal" button that opens the deal drawer with the stage preset.
@@ -121,8 +112,9 @@ Every figure is computed from the same data the tables show. Months with no wins
 
 - Runs locally; works offline; fonts are bundled with the app, not fetched from Google, so the "no internet" rule holds.
 - Light mode, designed for 1280 px wide and up. Works in current Chrome, Edge, Firefox and Safari.
-- About 10,000 records of each kind: pages load and actions complete in about one second (concern 6).
+- About 10,000 records of each kind: pages load and actions complete in about one second.
 - Data persists in a SQLite file; `npm run seed` resets it. Tests use their own database file.
+- "Late", "overdue" and period presets use the local date. Activity timestamps are stored in UTC and shown in local time.
 - No errors in the browser console in normal use.
 
 ## Design
@@ -201,7 +193,7 @@ activities(id,
            created_at, updated_at)
 ```
 
-- SQLite foreign keys are switched on per connection. "RESTRICT" stops an organization with contacts being deleted (the API returns 409 first, with the contacts listed), and "CASCADE" removes a deal's activities with it (concern 3).
+- SQLite foreign keys are switched on per connection. "RESTRICT" stops an organization with contacts being deleted (the API returns 409 first, with the contacts listed), and "CASCADE" removes a deal's activities with it.
 - **Indexes:** `contacts(organization_id)`, `contacts(status)`, `deals(organization_id)`, `deals(contact_id)`, `deals(stage, position)`, `deals(won_at)`, `deals(close_date)`, `activities(deal_id, occurred_at)`, `activities(contact_id, occurred_at)`, `activities(follow_up_on)` filtered to not done where supported, and `occurred_at` alone for recent activity.
 - **Card order:** `position` is a number. Dropping between two cards gives it the midpoint of their positions; when two positions get too close, that column is renumbered. Moving into a new stage and placing the card are one request.
 
@@ -255,7 +247,7 @@ Server-side validation repeats every form rule, so the API is safe to use withou
 | `--raspberry` | `#EF476F` | Late, errors, delete actions (white text, or as a marker with a label) |
 | `--sea-mist` | `#CDD8DB` | Reserved for dark surfaces; unused in the MVP |
 
-**Stage colors.** New: Cerulean. Qualified: Marigold. Proposal: Coral. Negotiation: Sea Green. Won: dark Sea Green (`#04785B`). Lost: a grey tint of Midnight (`#8CA3AB`). Concern 8 explains why. Chart series use the same stage colors; non-stage series use Sea Green, Marigold and Coral in that order.
+**Stage colors.** New: Cerulean. Qualified: Marigold. Proposal: Coral. Negotiation: Sea Green. Won: dark Sea Green (`#04785B`). Lost: a grey tint of Midnight (`#8CA3AB`). Chart series use the same stage colors; non-stage series use Sea Green, Marigold and Coral in that order.
 
 **Surfaces.** White rounded panels (12 px radius) on the pale page, no outlines, a very soft shadow to lift them. No borders on one edge of a panel and no single line at the top of the page. Gradients only for the pipeline visual's subtle fill, if at all. Tables use zebra-free rows separated by spacing and a faint background on hover.
 
@@ -271,29 +263,5 @@ Server-side validation repeats every form rule, so the API is safe to use withou
 
 - **Backend (pytest):** stage and probability rules, `won_at` handling, close-date fill, card ordering and renumbering, validation, duplicate warnings, delete effects and counts, timeline contents (organization timeline without duplicates), dashboard figures against known data, period presets, search/sort/filter/paging, and a 10,000-record timing check.
 - **Frontend (Vitest):** form validation and warnings, money and date formatting, late and overdue logic, table behavior, optimistic move and rollback, dashboard panels with sample responses.
-- **End to end (Playwright Test, `e2e/`):** starts its own app and database, and covers each success criterion: start and land on the dashboard; add, search, sort, edit and delete in each table, with refresh and restart persistence; status and stage filters; drag between and within columns with refresh; add a deal from a column; log activities and follow-ups, mark done from the dashboard; marking a deal Won changes the dashboard; delete confirmations; `npm run seed` reset; no console errors on every screen. Runs on Chrome, Edge, Firefox and WebKit (concern 7).
-- **Hands-on check** in a real browser, per criterion 10, before the MVP is called done.
-
-### Build order
-
-1. Backend foundation: schema, seed, organizations/contacts/deals CRUD, stage rules, tests.
-2. Frontend foundation: app shell, brand tokens, tables, drawers, forms.
-3. Detail pages, activities and timelines.
-4. Pipeline: board, moves, totals.
-5. Dashboard and its API.
-6. Scale pass (10,000 records), all four browsers end-to-end, hands-on check, update `docs/STATUS.md` after each step.
-
-## Mapping to the success criteria
-
-| Criterion | Where it is covered |
-|---|---|
-| 1. One command, lands on dashboard, sample data | Architecture, Sample data, `npm run dev` |
-| 2. Add, search, sort, edit, delete, persist, reset | Tables, API, Data model, `npm run seed` |
-| 3. Status filter, linked records | Tables, Detail pages |
-| 4. Pipeline drag, order, totals, add in column, late | Pipeline, `POST /deals/{id}/move` |
-| 5. Timelines and follow-ups | Activities and follow-ups, Detail pages |
-| 6. Dashboard matches data | Dashboard, one SQL source for tables and dashboard |
-| 7. Sharp, modern, on brand | Visual design |
-| 8. Forms enforce data rules | Records, Validation |
-| 9. Speed at 10,000 records | Concern 6, Indexes, server-side paging |
-| 10. Real-browser check | Testing |
+- **End to end (Playwright Test, `e2e/`):** starts its own app and database, and covers starting on the dashboard; adding, searching, sorting, editing and deleting in each table, with refresh and restart persistence; status and stage filters; dragging between and within columns with refresh; adding a deal from a column; logging activities and follow-ups, marking done from the dashboard; marking a deal Won and checking the dashboard; delete confirmations; `npm run seed` reset; and no console errors on every screen. Runs on Chrome, Edge, Firefox and WebKit.
+- **Hands-on check:** use each section and action in real Chrome, Edge, Firefox and Safari, checking each screen by eye and the browser console for errors. WebKit is not a substitute for Safari.
