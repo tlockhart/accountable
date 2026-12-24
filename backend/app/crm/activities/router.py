@@ -30,12 +30,16 @@ def delete_activity(activity_id: int, conn: Conn):
 
 
 @router.get("/organizations/{org_id}/timeline")
-def organization_timeline(org_id: int, conn: Conn, page: Page = 1, page_size: PageSize = 50):
+def organization_timeline(
+    org_id: int, conn: Conn, page: Page = 1, page_size: PageSize = 50
+):
     return service.organization_timeline(conn, org_id, page, page_size)
 
 
 @router.get("/contacts/{contact_id}/timeline")
-def contact_timeline(contact_id: int, conn: Conn, page: Page = 1, page_size: PageSize = 50):
+def contact_timeline(
+    contact_id: int, conn: Conn, page: Page = 1, page_size: PageSize = 50
+):
     return service.contact_timeline(conn, contact_id, page, page_size)
 
 

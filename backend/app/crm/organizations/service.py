@@ -1,4 +1,4 @@
-from sqlalchemy import Connection, and_, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, insert, select, update
 
 from app.core import dates
 from app.core.dates import serialize_row
@@ -37,9 +37,8 @@ def _item_query():
         func.coalesce(od.c.n, 0).label("open_deals_count"),
         func.coalesce(od.c.value, 0).label("open_value_cents"),
     ]
-    stmt = (
-        select(*columns)
-        .select_from(orgs.outerjoin(cc, cc.c.oid == orgs.c.id).outerjoin(od, od.c.oid == orgs.c.id))
+    stmt = select(*columns).select_from(
+        orgs.outerjoin(cc, cc.c.oid == orgs.c.id).outerjoin(od, od.c.oid == orgs.c.id)
     )
     return stmt, cc, od
 
@@ -79,8 +78,11 @@ def get_organization(conn: Connection, org_id: int) -> dict:
         dict(r)
         for r in conn.execute(
             select(
-                contacts.c.id, contacts.c.name, contacts.c.email,
-                contacts.c.job_title, contacts.c.status,
+                contacts.c.id,
+                contacts.c.name,
+                contacts.c.email,
+                contacts.c.job_title,
+                contacts.c.status,
             )
             .where(contacts.c.organization_id == org_id)
             .order_by(func.lower(contacts.c.name), contacts.c.id)
@@ -104,18 +106,27 @@ def create_organization(conn: Connection, data) -> dict:
     if warnings and not data.confirm_duplicate:
         raise ApiError(409, "Possible duplicate", {}, warnings=warnings)
     now = dates.utc_now()
-    org_id = conn.execute(
+    result = conn.execute(
         insert(orgs).values(
-            name=data.name, website=data.website, industry=data.industry,
-            notes=data.notes, created_at=now, updated_at=now,
+            name=data.name,
+            website=data.website,
+            industry=data.industry,
+            notes=data.notes,
+            created_at=now,
+            updated_at=now,
         )
-    ).inserted_primary_key[0]
+    )
+    primary_key = result.inserted_primary_key
+    assert primary_key is not None
+    org_id = primary_key[0]
     return {**get_organization(conn, org_id), "warnings": warnings}
 
 
 def update_organization(conn: Connection, org_id: int, patch) -> dict:
     _row(conn, org_id)
-    changes = patch.model_dump(exclude={"confirm_duplicate"}, include=patch.model_fields_set)
+    changes = patch.model_dump(
+        exclude={"confirm_duplicate"}, include=patch.model_fields_set
+    )
     warnings: list[str] = []
     if "name" in changes:
         warnings = _duplicates(conn, changes["name"], org_id)
@@ -123,7 +134,9 @@ def update_organization(conn: Connection, org_id: int, patch) -> dict:
             raise ApiError(409, "Possible duplicate", {}, warnings=warnings)
     if changes:
         conn.execute(
-            update(orgs).where(orgs.c.id == org_id).values(**changes, updated_at=dates.utc_now())
+            update(orgs)
+            .where(orgs.c.id == org_id)
+            .values(**changes, updated_at=dates.utc_now())
         )
     return {**get_organization(conn, org_id), "warnings": warnings}
 
@@ -162,7 +175,9 @@ def delete_organization(conn: Connection, org_id: int) -> None:
         )
     # A deal's contact must belong to its organization, so clear it as well.
     conn.execute(
-        update(deals).where(deals.c.organization_id == org_id).values(contact_id=None, updated_at=dates.utc_now())
+        update(deals)
+        .where(deals.c.organization_id == org_id)
+        .values(contact_id=None, updated_at=dates.utc_now())
     )
     conn.execute(delete(orgs).where(orgs.c.id == org_id))
 

@@ -15,7 +15,10 @@ export type TableState = {
 };
 
 /** Search, sort, filter and page for a table. Any change but paging goes back to page 1. */
-export function useTableState(defaultSort: string, debounceMs = 250): TableState {
+export function useTableState(
+  defaultSort: string,
+  debounceMs = 250,
+): TableState {
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState(defaultSort);

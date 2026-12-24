@@ -5,8 +5,18 @@ import { useMarkFollowUpDone } from "../api";
 
 export function relatedTo(a: Activity) {
   const parts = [];
-  if (a.deal_id && a.deal_name) parts.push(<Link key="deal" to={`/deals/${a.deal_id}`}>{a.deal_name}</Link>);
-  if (a.contact_id && a.contact_name) parts.push(<Link key="contact" to={`/contacts/${a.contact_id}`}>{a.contact_name}</Link>);
+  if (a.deal_id && a.deal_name)
+    parts.push(
+      <Link key="deal" to={`/deals/${a.deal_id}`}>
+        {a.deal_name}
+      </Link>,
+    );
+  if (a.contact_id && a.contact_name)
+    parts.push(
+      <Link key="contact" to={`/contacts/${a.contact_id}`}>
+        {a.contact_name}
+      </Link>,
+    );
   return parts.length === 0 ? null : (
     <span className="related">
       {parts.map((p, i) => (
@@ -19,7 +29,12 @@ export function relatedTo(a: Activity) {
   );
 }
 
-type Props = { title: string; items: Activity[]; overdue?: boolean; empty: string };
+type Props = {
+  title: string;
+  items: Activity[];
+  overdue?: boolean;
+  empty: string;
+};
 
 export function FollowUpList({ title, items, overdue = false, empty }: Props) {
   const done = useMarkFollowUpDone();
@@ -36,7 +51,9 @@ export function FollowUpList({ title, items, overdue = false, empty }: Props) {
                 <span>{a.description}</span>
                 <span className="small muted">{relatedTo(a)}</span>
               </div>
-              <span className={`followup-due small${overdue ? " overdue-tag" : " muted"}`}>
+              <span
+                className={`followup-due small${overdue ? " overdue-tag" : " muted"}`}
+              >
                 {overdue && <strong>Overdue · </strong>}
                 {a.follow_up_on && formatDate(a.follow_up_on)}
               </span>

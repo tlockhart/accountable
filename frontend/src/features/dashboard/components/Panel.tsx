@@ -11,11 +11,23 @@ type Props = {
   children: ReactNode;
 };
 
-export function Panel({ title, className = "", loading, empty, children }: Props) {
+export function Panel({
+  title,
+  className = "",
+  loading,
+  empty,
+  children,
+}: Props) {
   return (
     <section className={`panel dash-panel ${className}`} aria-label={title}>
       <h2>{title}</h2>
-      {loading ? <LoadingState /> : empty ? <EmptyState>{empty}</EmptyState> : children}
+      {loading ? (
+        <LoadingState />
+      ) : empty ? (
+        <EmptyState>{empty}</EmptyState>
+      ) : (
+        children
+      )}
     </section>
   );
 }

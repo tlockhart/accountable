@@ -11,6 +11,9 @@ npm install            # once
 npm run dev            # starts both and prints the address to open (usually http://localhost:5173)
 npm run seed           # reset the database to the sample data
 npm test               # pytest, Vitest, then Playwright on every browser project
+npm run check           # formatting, lint, types, gitleaks, unit coverage and end-to-end tests
+npm run check:quick     # the same checks, without end-to-end tests
+npm run format          # fix frontend and backend formatting
 npm run test:api       # pytest only
 npm run test:web       # Vitest only
 npm run test:e2e       # Playwright only
@@ -30,6 +33,8 @@ First run of the browser tests: `npx playwright install chromium firefox webkit`
 - **Phase 5:** dashboard per mockup D, computed in SQL: revenue and deals won by month (local months, zero months included), headline figures, open pipeline by stage, value reaching each stage, follow-ups with "Done", recent activity, period picker.
 
 ## Tests
+
+`npm run check` passes: 86 backend tests at 94.79% branch-aware coverage, 75 frontend tests at 93.19% statements/lines, 87.31% branches and 80.83% functions, and 141 Playwright tests. ESLint reports one non-failing React Compiler warning for TanStack Table.
 
 - pytest (86 tests, `backend/tests/`): stage rules, move and ordering, validation, duplicates, delete rules, activities, timelines, lists, dashboard (including a non-UTC month boundary), seed, foreign keys, and a 10,000-record timing check. They also pass under other time zones (`TZ=Asia/Tokyo`).
 - Vitest (`frontend/src`, beside the code): formatting, late and overdue logic, forms and validation, table behavior, delete messages, timeline and activity drawer, detail page, pipeline moves and rollback, dashboard panels.

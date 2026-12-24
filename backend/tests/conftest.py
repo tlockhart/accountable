@@ -31,14 +31,22 @@ class Api:
         self.c = client
 
     def org(self, name="Acme Ltd", **extra):
-        r = self.c.post("/api/organizations", json={"name": name, "confirm_duplicate": True, **extra})
+        r = self.c.post(
+            "/api/organizations",
+            json={"name": name, "confirm_duplicate": True, **extra},
+        )
         assert r.status_code == 201, r.text
         return r.json()
 
     def contact(self, org_id, name="Jo Bloggs", **extra):
         r = self.c.post(
             "/api/contacts",
-            json={"name": name, "organization_id": org_id, "confirm_duplicate": True, **extra},
+            json={
+                "name": name,
+                "organization_id": org_id,
+                "confirm_duplicate": True,
+                **extra,
+            },
         )
         assert r.status_code == 201, r.text
         return r.json()

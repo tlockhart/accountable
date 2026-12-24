@@ -13,7 +13,13 @@ export function EmptyState({ children }: { children: ReactNode }) {
   return <div className="state">{children}</div>;
 }
 
-export function ErrorState({ message, onRetry }: { message?: string; onRetry?: () => void }) {
+export function ErrorState({
+  message,
+  onRetry,
+}: {
+  message?: string;
+  onRetry?: () => void;
+}) {
   return (
     <div className="state error" role="alert">
       {message || "Something went wrong."}
@@ -26,7 +32,15 @@ export function ErrorState({ message, onRetry }: { message?: string; onRetry?: (
   );
 }
 
-export function NotFoundState({ what, to, back }: { what: string; to: string; back: string }) {
+export function NotFoundState({
+  what,
+  to,
+  back,
+}: {
+  what: string;
+  to: string;
+  back: string;
+}) {
   return (
     <div className="state">
       We couldn't find that {what}. <Link to={to}>{back}</Link>.

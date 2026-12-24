@@ -93,8 +93,8 @@ export function Card({
       <article
         ref={setActivatorNodeRef}
         {...attributes}
+        role={undefined}
         {...listeners}
-        role="article"
         aria-roledescription="sortable deal"
         aria-labelledby={`deal-name-${deal.id}`}
         className={`deal-card${isDragging ? " is-dragging" : ""}`}

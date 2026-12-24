@@ -28,7 +28,10 @@ export function DashboardPage() {
       </div>
       {query.isError && !data ? (
         <section className="panel">
-          <ErrorState message="Could not load the dashboard." onRetry={() => query.refetch()} />
+          <ErrorState
+            message="Could not load the dashboard."
+            onRetry={() => query.refetch()}
+          />
         </section>
       ) : (
         <div className="dash-grid">

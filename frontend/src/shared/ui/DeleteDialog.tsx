@@ -22,7 +22,10 @@ export function DeleteDialog<I>(props: DeleteDialogProps<I>) {
   if (impact.isError) {
     return (
       <ConfirmDialog title={props.title} onCancel={props.onClose}>
-        <ErrorState message={impact.error.message} onRetry={() => impact.refetch()} />
+        <ErrorState
+          message={impact.error.message}
+          onRetry={() => impact.refetch()}
+        />
       </ConfirmDialog>
     );
   }

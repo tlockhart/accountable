@@ -31,10 +31,18 @@ export function fromLocalInput(value: string): string {
 }
 
 /** A deal is late when it is open and its close date is before today. */
-export function isLate(stage: Stage, closeDate: string | null, today: string = todayIso()): boolean {
+export function isLate(
+  stage: Stage,
+  closeDate: string | null,
+  today: string = todayIso(),
+): boolean {
   return OPEN_STAGES.includes(stage) && !!closeDate && closeDate < today;
 }
 
-export function isOverdue(followUpOn: string | null, done: boolean, today: string = todayIso()): boolean {
+export function isOverdue(
+  followUpOn: string | null,
+  done: boolean,
+  today: string = todayIso(),
+): boolean {
   return !!followUpOn && !done && followUpOn < today;
 }

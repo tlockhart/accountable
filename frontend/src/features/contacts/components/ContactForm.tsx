@@ -17,24 +17,46 @@ type Props = {
   onSaved?: (contact: Contact) => void;
 };
 
-export function ContactForm({ contact, defaultOrganization, onClose, onSaved }: Props) {
+function contactDefaults(
+  contact?: Contact,
+  organization?: Props["defaultOrganization"],
+) {
+  return {
+    name: contact?.name ?? "",
+    email: contact?.email ?? "",
+    phone: contact?.phone ?? "",
+    job_title: contact?.job_title ?? "",
+    organization_id: contact?.organization_id ?? organization?.id,
+    status: contact?.status ?? "lead",
+  };
+}
+
+function selectedOrganizationName(
+  contact?: Contact,
+  organization?: Props["defaultOrganization"],
+) {
+  return contact?.organization_name ?? organization?.name;
+}
+
+export function ContactForm({
+  contact,
+  defaultOrganization,
+  onClose,
+  onSaved,
+}: Props) {
   const save = contactsApi.useSave();
   // Moving a contact to another organization clears it from deals, so the form asks first.
   const detail = contactsApi.useDetail(contact?.id ?? 0, !!contact);
   const dealsCount = detail.data?.deals_count ?? 0;
   const [confirmMove, setConfirmMove] = useState(false);
-  const organizationName = contact?.organization_name ?? defaultOrganization?.name;
+  const organizationName = selectedOrganizationName(
+    contact,
+    defaultOrganization,
+  );
 
   const state = useSaveForm<ContactValues, Contact>({
     schema: contactSchema,
-    defaultValues: {
-      name: contact?.name ?? "",
-      email: contact?.email ?? "",
-      phone: contact?.phone ?? "",
-      job_title: contact?.job_title ?? "",
-      organization_id: contact?.organization_id ?? defaultOrganization?.id,
-      status: contact?.status ?? "lead",
-    },
+    defaultValues: contactDefaults(contact, defaultOrganization),
     save: (values, confirm) =>
       save.mutateAsync({
         id: contact?.id,
@@ -56,7 +78,9 @@ export function ContactForm({ contact, defaultOrganization, onClose, onSaved }: 
   const { register, formState, control, watch } = state.form;
   const errors = formState.errors;
   const movingOrganization =
-    !!contact && dealsCount > 0 && watch("organization_id") !== contact.organization_id;
+    !!contact &&
+    dealsCount > 0 &&
+    watch("organization_id") !== contact.organization_id;
 
   const submit = (event?: React.BaseSyntheticEvent) => {
     if (movingOrganization && !confirmMove) {
@@ -76,7 +100,11 @@ export function ContactForm({ contact, defaultOrganization, onClose, onSaved }: 
         onClose={onClose}
       >
         <Field label="Name" htmlFor="contact-name" error={errors.name?.message}>
-          <input id="contact-name" {...register("name")} aria-invalid={!!errors.name} />
+          <input
+            id="contact-name"
+            {...register("name")}
+            aria-invalid={!!errors.name}
+          />
         </Field>
         <Controller
           control={control}
@@ -108,8 +136,17 @@ export function ContactForm({ contact, defaultOrganization, onClose, onSaved }: 
             </select>
           </Field>
         </div>
-        <Field label="Email" htmlFor="contact-email" error={errors.email?.message}>
-          <input id="contact-email" type="email" {...register("email")} aria-invalid={!!errors.email} />
+        <Field
+          label="Email"
+          htmlFor="contact-email"
+          error={errors.email?.message}
+        >
+          <input
+            id="contact-email"
+            type="email"
+            {...register("email")}
+            aria-invalid={!!errors.email}
+          />
         </Field>
         <Field label="Phone" htmlFor="contact-phone">
           <input id="contact-phone" {...register("phone")} />
@@ -126,8 +163,9 @@ export function ContactForm({ contact, defaultOrganization, onClose, onSaved }: 
           }}
         >
           <p>
-            A deal's contact must belong to the deal's organization. Changing the organization clears {contact?.name}{" "}
-            from {plural(dealsCount, "deal")}.
+            A deal's contact must belong to the deal's organization. Changing
+            the organization clears {contact?.name} from{" "}
+            {plural(dealsCount, "deal")}.
           </p>
         </ConfirmDialog>
       )}

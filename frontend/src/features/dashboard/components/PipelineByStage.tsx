@@ -7,7 +7,8 @@ import { Panel } from "./Panel";
 export function PipelineByStage({ data }: { data?: Dashboard }) {
   const rows = data?.open_pipeline_by_stage ?? [];
   const max = Math.max(1, ...rows.map((r) => r.value_cents));
-  const empty = data && rows.every((r) => r.count === 0) ? "No open deals." : null;
+  const empty =
+    data && rows.every((r) => r.count === 0) ? "No open deals." : null;
   return (
     <Panel title="Open pipeline by stage" loading={!data} empty={empty}>
       <ul className="stage-bars">
@@ -20,10 +21,15 @@ export function PipelineByStage({ data }: { data?: Dashboard }) {
             <div className="stage-bar-track">
               <div
                 className="stage-bar-fill"
-                style={{ width: `${(r.value_cents / max) * 100}%`, background: STAGE_COLOR[r.stage] }}
+                style={{
+                  width: `${(r.value_cents / max) * 100}%`,
+                  background: STAGE_COLOR[r.stage],
+                }}
               />
             </div>
-            <div className="stage-bar-value mono">{formatMoney(r.value_cents)}</div>
+            <div className="stage-bar-value mono">
+              {formatMoney(r.value_cents)}
+            </div>
           </li>
         ))}
       </ul>

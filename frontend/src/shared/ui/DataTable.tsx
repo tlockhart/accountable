@@ -1,4 +1,9 @@
-import { flexRender, getCoreRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table";
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+  type ColumnDef,
+} from "@tanstack/react-table";
 import { useNavigate } from "react-router-dom";
 import type { ReactNode } from "react";
 import { Pager } from "./Pager";
@@ -35,7 +40,18 @@ type DataTableProps<T> = {
 };
 
 export function DataTable<T>(props: DataTableProps<T>) {
-  const { label, columns, data, total, page, pageSize, sort, order, onSort, onPage } = props;
+  const {
+    label,
+    columns,
+    data,
+    total,
+    page,
+    pageSize,
+    sort,
+    order,
+    onSort,
+    onPage,
+  } = props;
   const navigate = useNavigate();
 
   const defs: ColumnDef<T>[] = columns.map((c) => ({
@@ -53,7 +69,8 @@ export function DataTable<T>(props: DataTableProps<T>) {
     state: { sorting: [{ id: sort, desc: order === "desc" }] },
   });
 
-  if (props.error) return <ErrorState message={props.error} onRetry={props.onRetry} />;
+  if (props.error)
+    return <ErrorState message={props.error} onRetry={props.onRetry} />;
   if (props.loading && !data) return <LoadingState />;
 
   const rows = table.getRowModel().rows;
@@ -73,15 +90,32 @@ export function DataTable<T>(props: DataTableProps<T>) {
                     <th
                       key={header.id}
                       className={col.numeric ? "num" : undefined}
-                      aria-sort={active ? (order === "asc" ? "ascending" : "descending") : undefined}
+                      aria-sort={
+                        active
+                          ? order === "asc"
+                            ? "ascending"
+                            : "descending"
+                          : undefined
+                      }
                     >
                       {col.sortKey ? (
-                        <button type="button" onClick={() => onSort(col.sortKey!)}>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          <span aria-hidden="true">{active ? (order === "asc" ? "▲" : "▼") : ""}</span>
+                        <button
+                          type="button"
+                          onClick={() => onSort(col.sortKey!)}
+                        >
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
+                          <span aria-hidden="true">
+                            {active ? (order === "asc" ? "▲" : "▼") : ""}
+                          </span>
                         </button>
                       ) : (
-                        flexRender(header.column.columnDef.header, header.getContext())
+                        flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )
                       )}
                     </th>
                   );
@@ -95,19 +129,32 @@ export function DataTable<T>(props: DataTableProps<T>) {
               <tr
                 key={props.rowKey(row.original)}
                 onClick={(e) => {
-                  if (!props.rowHref || (e.target as HTMLElement).closest("a, button")) return;
+                  if (
+                    !props.rowHref ||
+                    (e.target as HTMLElement).closest("a, button")
+                  )
+                    return;
                   navigate(props.rowHref(row.original));
                 }}
                 style={props.rowHref ? { cursor: "pointer" } : undefined}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className={(cell.column.columnDef.meta as Column<T>).numeric ? "num" : undefined}>
+                  <td
+                    key={cell.id}
+                    className={
+                      (cell.column.columnDef.meta as Column<T>).numeric
+                        ? "num"
+                        : undefined
+                    }
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
                 {props.actions && (
                   <td>
-                    <div className="row-actions">{props.actions(row.original)}</div>
+                    <div className="row-actions">
+                      {props.actions(row.original)}
+                    </div>
                   </td>
                 )}
               </tr>
@@ -115,7 +162,9 @@ export function DataTable<T>(props: DataTableProps<T>) {
           </tbody>
         </table>
       )}
-      {total > 0 && <Pager page={page} pageSize={pageSize} total={total} onPage={onPage} />}
+      {total > 0 && (
+        <Pager page={page} pageSize={pageSize} total={total} onPage={onPage} />
+      )}
     </div>
   );
 }

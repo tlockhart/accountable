@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { DeleteDialog } from "../../../shared/ui/DeleteDialog";
 import { organizationsApi } from "../api";
-import { OrganizationDeleteMessage, organizationBlocked } from "./OrganizationDeleteMessage";
+import {
+  OrganizationDeleteMessage,
+  organizationBlocked,
+} from "./OrganizationDeleteMessage";
 
 type Props = { id: number; onClose: () => void; onDeleted?: () => void };
 

@@ -1,4 +1,12 @@
-from sqlalchemy import Connection, ColumnElement, delete, func, insert, or_, select, update
+from sqlalchemy import (
+    Connection,
+    ColumnElement,
+    delete,
+    insert,
+    or_,
+    select,
+    update,
+)
 
 from app.core import dates
 from app.core.dates import serialize_row
@@ -31,7 +39,11 @@ def to_item(row, today=None) -> dict:
 
 
 def _row(conn: Connection, activity_id: int):
-    row = conn.execute(item_query().where(activities.c.id == activity_id)).mappings().first()
+    row = (
+        conn.execute(item_query().where(activities.c.id == activity_id))
+        .mappings()
+        .first()
+    )
     if row is None:
         raise not_found("Activity")
     return row
@@ -39,17 +51,28 @@ def _row(conn: Connection, activity_id: int):
 
 def _editable(row) -> None:
     if row["kind"] == "stage_change":
-        raise ApiError(403, "Stage changes are recorded automatically and can't be edited or deleted")
+        raise ApiError(
+            403,
+            "Stage changes are recorded automatically and can't be edited or deleted",
+        )
 
 
 def _check_links(conn: Connection, deal_id, contact_id) -> None:
     if deal_id is None and contact_id is None:
         raise invalid({"deal_id": "Link the activity to a deal or a contact"})
-    if deal_id is not None and conn.execute(select(deals.c.id).where(deals.c.id == deal_id)).first() is None:
+    if (
+        deal_id is not None
+        and conn.execute(select(deals.c.id).where(deals.c.id == deal_id)).first()
+        is None
+    ):
         raise invalid({"deal_id": "Choose an existing deal"})
-    if contact_id is not None and conn.execute(
-        select(contacts.c.id).where(contacts.c.id == contact_id)
-    ).first() is None:
+    if (
+        contact_id is not None
+        and conn.execute(
+            select(contacts.c.id).where(contacts.c.id == contact_id)
+        ).first()
+        is None
+    ):
         raise invalid({"contact_id": "Choose an existing contact"})
 
 
@@ -57,17 +80,27 @@ def create_activity(conn: Connection, data) -> dict:
     contact_id = data.contact_id
     if data.deal_id is not None and "contact_id" not in data.model_fields_set:
         # Logging from a deal links the deal's main contact unless the caller clears it.
-        contact_id = conn.scalar(select(deals.c.contact_id).where(deals.c.id == data.deal_id))
+        contact_id = conn.scalar(
+            select(deals.c.contact_id).where(deals.c.id == data.deal_id)
+        )
     _check_links(conn, data.deal_id, contact_id)
     now = dates.utc_now()
-    activity_id = conn.execute(
+    result = conn.execute(
         insert(activities).values(
-            kind=data.kind, deal_id=data.deal_id, contact_id=contact_id,
-            description=data.description, occurred_at=data.occurred_at,
-            follow_up_on=data.follow_up_on, follow_up_done=data.follow_up_done,
-            created_at=now, updated_at=now,
+            kind=data.kind,
+            deal_id=data.deal_id,
+            contact_id=contact_id,
+            description=data.description,
+            occurred_at=data.occurred_at,
+            follow_up_on=data.follow_up_on,
+            follow_up_done=data.follow_up_done,
+            created_at=now,
+            updated_at=now,
         )
-    ).inserted_primary_key[0]
+    )
+    primary_key = result.inserted_primary_key
+    assert primary_key is not None
+    activity_id = primary_key[0]
     return to_item(_row(conn, activity_id))
 
 
@@ -94,7 +127,9 @@ def delete_activity(conn: Connection, activity_id: int) -> None:
     conn.execute(delete(activities).where(activities.c.id == activity_id))
 
 
-def _timeline(conn: Connection, condition: ColumnElement, page: int, page_size: int) -> dict:
+def _timeline(
+    conn: Connection, condition: ColumnElement, page: int, page_size: int
+) -> dict:
     stmt = (
         item_query()
         .where(condition)
@@ -111,19 +146,27 @@ def _exists(conn: Connection, table, record_id: int, label: str) -> None:
         raise not_found(label)
 
 
-def organization_timeline(conn: Connection, org_id: int, page: int, page_size: int) -> dict:
+def organization_timeline(
+    conn: Connection, org_id: int, page: int, page_size: int
+) -> dict:
     from app.crm.organizations.tables import organizations
 
     _exists(conn, organizations, org_id, "Organization")
-    # One WHERE with OR, so an activity linked to both a deal and a contact appears once.
+    # One WHERE with OR prevents duplicate entries for shared deal/contact links.
     condition = or_(
-        activities.c.deal_id.in_(select(deals.c.id).where(deals.c.organization_id == org_id)),
-        activities.c.contact_id.in_(select(contacts.c.id).where(contacts.c.organization_id == org_id)),
+        activities.c.deal_id.in_(
+            select(deals.c.id).where(deals.c.organization_id == org_id)
+        ),
+        activities.c.contact_id.in_(
+            select(contacts.c.id).where(contacts.c.organization_id == org_id)
+        ),
     )
     return _timeline(conn, condition, page, page_size)
 
 
-def contact_timeline(conn: Connection, contact_id: int, page: int, page_size: int) -> dict:
+def contact_timeline(
+    conn: Connection, contact_id: int, page: int, page_size: int
+) -> dict:
     _exists(conn, contacts, contact_id, "Contact")
     return _timeline(conn, activities.c.contact_id == contact_id, page, page_size)
 

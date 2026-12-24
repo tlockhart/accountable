@@ -20,7 +20,13 @@ describe("deal form", () => {
     await screen.findByRole("option", { name: "Acme Ltd" });
     await userEvent.selectOptions(screen.getByLabelText("Organization"), "1");
     await screen.findByRole("option", { name: "Jo Bloggs" });
-    expect(calls.some((c) => c.path.startsWith("/options/contacts") && c.path.includes("organization_id=1"))).toBe(true);
+    expect(
+      calls.some(
+        (c) =>
+          c.path.startsWith("/options/contacts") &&
+          c.path.includes("organization_id=1"),
+      ),
+    ).toBe(true);
     expect(screen.getByLabelText("Main contact")).toBeEnabled();
   });
 
@@ -31,8 +37,12 @@ describe("deal form", () => {
     await userEvent.type(screen.getByLabelText("Value (US$)"), "-5");
     await userEvent.type(screen.getByLabelText("Probability (%)"), "101");
     await userEvent.click(screen.getByRole("button", { name: "Add deal" }));
-    expect(await screen.findByText("Value must be zero or more")).toBeInTheDocument();
-    expect(screen.getByText("Probability must be a whole number from 0 to 100")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Value must be zero or more"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Probability must be a whole number from 0 to 100"),
+    ).toBeInTheDocument();
     expect(calls.some((c) => c.method === "POST")).toBe(false);
   });
 
@@ -41,14 +51,22 @@ describe("deal form", () => {
       "GET /options/organizations": orgs,
       "POST /deals": { status: 201, body: { id: 3, name: "Big deal" } },
     });
-    renderWithProviders(<DealForm defaults={{ stage: "proposal" }} onClose={() => {}} />);
+    renderWithProviders(
+      <DealForm defaults={{ stage: "proposal" }} onClose={() => {}} />,
+    );
     expect(screen.getByLabelText("Stage")).toHaveValue("proposal");
     await userEvent.type(screen.getByLabelText("Name"), "Big deal");
     await userEvent.type(screen.getByLabelText("Value (US$)"), "48,000");
     await userEvent.click(screen.getByRole("button", { name: "Add deal" }));
-    await waitFor(() => expect(calls.some((c) => c.method === "POST")).toBe(true));
+    await waitFor(() =>
+      expect(calls.some((c) => c.method === "POST")).toBe(true),
+    );
     const post = calls.find((c) => c.method === "POST")!;
-    expect(post.body).toMatchObject({ name: "Big deal", stage: "proposal", value_cents: 4_800_000 });
+    expect(post.body).toMatchObject({
+      name: "Big deal",
+      stage: "proposal",
+      value_cents: 4_800_000,
+    });
     expect(post.body).not.toHaveProperty("probability");
   });
 });

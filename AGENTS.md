@@ -14,4 +14,4 @@ Update `docs/STATUS.md` when you finish a piece of work
 
 ## Testing
 
-`npm test` runs everything and exits non-zero if any test fails: pytest (backend), Vitest (frontend), then Playwright end-to-end tests on Chrome, Edge, Firefox and WebKit. Run it before calling any work done, and fix failures until it passes. `npm run test:api`, `npm run test:web` and `npm run test:e2e` run one part. Setup and browser notes are in `docs/STATUS.md`.
+`npm run check` runs formatting checks, lint, type checks, gitleaks, unit tests with coverage, and Playwright end-to-end tests. Run it before calling any work done, and fix failures until it passes. `npm run check:quick` runs the same checks without end-to-end tests. `npm run format` fixes frontend and backend formatting. `npm test` also runs all tests. Setup and browser notes are in `docs/STATUS.md`.

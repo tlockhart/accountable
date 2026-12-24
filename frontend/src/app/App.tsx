@@ -1,10 +1,18 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, Link, RouterProvider, type RouteObject } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Link,
+  RouterProvider,
+  type RouteObject,
+} from "react-router-dom";
 import { ToastProvider } from "../shared/ui/Toast";
 import { ContactDetailPage, ContactsPage } from "../features/contacts";
 import { DashboardPage } from "../features/dashboard";
 import { DealDetailPage, DealsPage } from "../features/deals";
-import { OrganizationDetailPage, OrganizationsPage } from "../features/organizations";
+import {
+  OrganizationDetailPage,
+  OrganizationsPage,
+} from "../features/organizations";
 import { PipelinePage } from "../features/pipeline";
 import { Layout } from "./Layout";
 
@@ -34,7 +42,9 @@ export const routes: RouteObject[] = [
 
 export function createQueryClient() {
   return new QueryClient({
-    defaultOptions: { queries: { staleTime: 10_000, retry: false, refetchOnWindowFocus: false } },
+    defaultOptions: {
+      queries: { staleTime: 10_000, retry: false, refetchOnWindowFocus: false },
+    },
   });
 }
 

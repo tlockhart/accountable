@@ -1,6 +1,18 @@
-export const STAGES = ["new", "qualified", "proposal", "negotiation", "won", "lost"] as const;
+export const STAGES = [
+  "new",
+  "qualified",
+  "proposal",
+  "negotiation",
+  "won",
+  "lost",
+] as const;
 export type Stage = (typeof STAGES)[number];
-export const OPEN_STAGES: Stage[] = ["new", "qualified", "proposal", "negotiation"];
+export const OPEN_STAGES: Stage[] = [
+  "new",
+  "qualified",
+  "proposal",
+  "negotiation",
+];
 
 export const STAGE_LABEL: Record<Stage, string> = {
   new: "New",

@@ -12,9 +12,9 @@ from .tables import contacts
 
 
 def _item_query():
-    return select(
-        *contacts.c, orgs.c.name.label("organization_name")
-    ).select_from(contacts.join(orgs, orgs.c.id == contacts.c.organization_id))
+    return select(*contacts.c, orgs.c.name.label("organization_name")).select_from(
+        contacts.join(orgs, orgs.c.id == contacts.c.organization_id)
+    )
 
 
 def list_contacts(conn: Connection, params: ListParams, status: str | None) -> dict:
@@ -41,7 +41,11 @@ def list_contacts(conn: Connection, params: ListParams, status: str | None) -> d
 
 
 def _row(conn: Connection, contact_id: int) -> dict:
-    row = conn.execute(_item_query().where(contacts.c.id == contact_id)).mappings().first()
+    row = (
+        conn.execute(_item_query().where(contacts.c.id == contact_id))
+        .mappings()
+        .first()
+    )
     if row is None:
         raise not_found("Contact")
     return serialize_row(row)
@@ -57,11 +61,16 @@ def get_contact(conn: Connection, contact_id: int) -> dict:
 
 
 def _check_organization(conn: Connection, organization_id: int) -> None:
-    if conn.execute(select(orgs.c.id).where(orgs.c.id == organization_id)).first() is None:
+    if (
+        conn.execute(select(orgs.c.id).where(orgs.c.id == organization_id)).first()
+        is None
+    ):
         raise invalid({"organization_id": "Choose an existing organization"})
 
 
-def _duplicates(conn: Connection, email: str | None, own_id: int | None = None) -> list[str]:
+def _duplicates(
+    conn: Connection, email: str | None, own_id: int | None = None
+) -> list[str]:
     if not email:
         return []
     stmt = select(contacts.c.name).where(func.lower(contacts.c.email) == email.lower())
@@ -79,25 +88,38 @@ def create_contact(conn: Connection, data) -> dict:
     if warnings and not data.confirm_duplicate:
         raise ApiError(409, "Possible duplicate", {}, warnings=warnings)
     now = dates.utc_now()
-    contact_id = conn.execute(
+    result = conn.execute(
         insert(contacts).values(
-            name=data.name, email=data.email, phone=data.phone, job_title=data.job_title,
-            organization_id=data.organization_id, status=data.status,
-            created_at=now, updated_at=now,
+            name=data.name,
+            email=data.email,
+            phone=data.phone,
+            job_title=data.job_title,
+            organization_id=data.organization_id,
+            status=data.status,
+            created_at=now,
+            updated_at=now,
         )
-    ).inserted_primary_key[0]
+    )
+    primary_key = result.inserted_primary_key
+    assert primary_key is not None
+    contact_id = primary_key[0]
     return {**get_contact(conn, contact_id), "warnings": warnings}
 
 
 def update_contact(conn: Connection, contact_id: int, patch) -> dict:
     current = _row(conn, contact_id)
-    changes = patch.model_dump(exclude={"confirm_duplicate"}, include=patch.model_fields_set)
+    changes = patch.model_dump(
+        exclude={"confirm_duplicate"}, include=patch.model_fields_set
+    )
     warnings: list[str] = []
     if "email" in changes:
         warnings = _duplicates(conn, changes["email"], contact_id)
         if warnings and not patch.confirm_duplicate:
             raise ApiError(409, "Possible duplicate", {}, warnings=warnings)
-    if "organization_id" in changes and changes["organization_id"] != current["organization_id"]:
+    if (
+        "organization_id" in changes
+        and changes["organization_id"] != current["organization_id"]
+    ):
         _check_organization(conn, changes["organization_id"])
         # A deal's contact must belong to the deal's organization.
         conn.execute(
@@ -121,10 +143,14 @@ def delete_impact(conn: Connection, contact_id: int) -> dict:
     )
     linked = activities.c.contact_id == contact_id
     deleted = conn.scalar(
-        select(func.count()).select_from(activities).where(linked, activities.c.deal_id.is_(None))
+        select(func.count())
+        .select_from(activities)
+        .where(linked, activities.c.deal_id.is_(None))
     )
     cleared = conn.scalar(
-        select(func.count()).select_from(activities).where(linked, activities.c.deal_id.is_not(None))
+        select(func.count())
+        .select_from(activities)
+        .where(linked, activities.c.deal_id.is_not(None))
     )
     return {
         "name": contact["name"],
@@ -145,8 +171,14 @@ def delete_contact(conn: Connection, contact_id: int) -> None:
     conn.execute(delete(contacts).where(contacts.c.id == contact_id))
 
 
-def contact_options(conn: Connection, organization_id: int | None, q: str | None) -> list[dict]:
-    stmt = select(contacts.c.id, contacts.c.name).order_by(func.lower(contacts.c.name)).limit(50)
+def contact_options(
+    conn: Connection, organization_id: int | None, q: str | None
+) -> list[dict]:
+    stmt = (
+        select(contacts.c.id, contacts.c.name)
+        .order_by(func.lower(contacts.c.name))
+        .limit(50)
+    )
     if organization_id is not None:
         stmt = stmt.where(contacts.c.organization_id == organization_id)
     condition = contains([contacts.c.name, contacts.c.email], q)

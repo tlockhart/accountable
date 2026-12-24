@@ -1,3 +1,5 @@
+from typing import Any, NotRequired, TypedDict
+
 from sqlalchemy import Connection, func, select
 
 from app.core import dates
@@ -9,17 +11,29 @@ from app.crm.deals.tables import OPEN_STAGES, STAGES, deals
 PAGE_SIZE = 50
 
 
+class BoardColumn(TypedDict):
+    stage: str
+    count: int
+    total_value: int
+    expected_revenue: int
+    cards: NotRequired[list[dict[str, Any]]]
+    page: NotRequired[int]
+    page_size: NotRequired[int]
+
+
 def board_totals(conn: Connection) -> dict:
     rows = conn.execute(
         select(
             deals.c.stage,
             func.count().label("count"),
             func.sum(deals.c.value_cents).label("value"),
-            func.sum((deals.c.value_cents * deals.c.probability + 50) // 100).label("expected"),
+            func.sum((deals.c.value_cents * deals.c.probability + 50) // 100).label(
+                "expected"
+            ),
         ).group_by(deals.c.stage)
     ).mappings()
     by_stage = {r["stage"]: r for r in rows}
-    columns = []
+    columns: list[BoardColumn] = []
     for stage in STAGES:
         r = by_stage.get(stage)
         columns.append(
@@ -39,7 +53,9 @@ def board_totals(conn: Connection) -> dict:
     }
 
 
-def column_cards(conn: Connection, stage: str, page: int, page_size: int = PAGE_SIZE) -> dict:
+def column_cards(
+    conn: Connection, stage: str, page: int, page_size: int = PAGE_SIZE
+) -> dict:
     if stage not in STAGES:
         raise invalid({"stage": "Unknown stage"})
     stmt = (

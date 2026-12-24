@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { api, withQuery } from "./client";
 import type { Page } from "./types";
 
@@ -44,8 +49,16 @@ export function resource<Item, Detail = Item, Impact = unknown>(kind: Kind) {
     useSave: () => {
       const client = useQueryClient();
       return useMutation({
-        mutationFn: ({ id, body }: { id?: number; body: Record<string, unknown> }) =>
-          id ? api.patch<Detail>(`${base}/${id}`, body) : api.post<Detail>(base, body),
+        mutationFn: ({
+          id,
+          body,
+        }: {
+          id?: number;
+          body: Record<string, unknown>;
+        }) =>
+          id
+            ? api.patch<Detail>(`${base}/${id}`, body)
+            : api.post<Detail>(base, body),
         onSuccess: () => client.invalidateQueries(),
       });
     },

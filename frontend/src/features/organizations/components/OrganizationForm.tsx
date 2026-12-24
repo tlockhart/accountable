@@ -1,7 +1,11 @@
 import { Field, FormShell, useSaveForm } from "../../../shared/ui/forms";
 import type { Organization } from "../../../shared/api/types";
 import { organizationsApi } from "../api";
-import { blankToNull, organizationSchema, type OrganizationValues } from "../schema";
+import {
+  blankToNull,
+  organizationSchema,
+  type OrganizationValues,
+} from "../schema";
 
 type Props = {
   organization?: Organization;
@@ -46,10 +50,22 @@ export function OrganizationForm({ organization, onClose, onSaved }: Props) {
       onClose={onClose}
     >
       <Field label="Name" htmlFor="org-name" error={errors.name?.message}>
-        <input id="org-name" {...register("name")} aria-invalid={!!errors.name} />
+        <input
+          id="org-name"
+          {...register("name")}
+          aria-invalid={!!errors.name}
+        />
       </Field>
-      <Field label="Website" htmlFor="org-website" error={errors.website?.message}>
-        <input id="org-website" {...register("website")} aria-invalid={!!errors.website} />
+      <Field
+        label="Website"
+        htmlFor="org-website"
+        error={errors.website?.message}
+      >
+        <input
+          id="org-website"
+          {...register("website")}
+          aria-invalid={!!errors.website}
+        />
       </Field>
       <Field label="Industry" htmlFor="org-industry">
         <input id="org-industry" {...register("industry")} />

@@ -45,7 +45,7 @@ def days_ahead(day: date, days: int) -> date:
 
 
 def iso(value):
-    """Datetimes are stored as naive UTC; send them with a Z so browsers read them as UTC."""
+    """Send naive UTC datetimes with a Z suffix."""
     if isinstance(value, datetime):
         return value.isoformat(timespec="seconds") + "Z"
     return value

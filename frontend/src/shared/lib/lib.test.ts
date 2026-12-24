@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { dollarsToCents, formatMoney, formatMoneyShort } from "./money";
 import { formatDate, isLate, isOverdue, todayIso } from "./dates";
-import { isValidEmail, isValidWebsite, normalizeWebsite, plural } from "./validation";
+import {
+  isValidEmail,
+  isValidWebsite,
+  normalizeWebsite,
+  plural,
+} from "./validation";
 
 describe("money", () => {
   it("formats whole cents as US dollars", () => {

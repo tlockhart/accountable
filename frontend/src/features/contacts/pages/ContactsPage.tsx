@@ -10,17 +10,46 @@ import { ContactForm } from "../components/ContactForm";
 import { DeleteContactDialog } from "../components/DeleteContactDialog";
 
 const columns: Column<Contact>[] = [
-  { id: "name", header: "Name", sortKey: "name", cell: (c) => <Link to={`/contacts/${c.id}`}>{c.name}</Link> },
+  {
+    id: "name",
+    header: "Name",
+    sortKey: "name",
+    cell: (c) => <Link to={`/contacts/${c.id}`}>{c.name}</Link>,
+  },
   {
     id: "organization",
     header: "Organization",
     sortKey: "organization_name",
-    cell: (c) => <Link to={`/organizations/${c.organization_id}`}>{c.organization_name}</Link>,
+    cell: (c) => (
+      <Link to={`/organizations/${c.organization_id}`}>
+        {c.organization_name}
+      </Link>
+    ),
   },
-  { id: "job_title", header: "Job title", sortKey: "job_title", cell: (c) => c.job_title ?? "" },
-  { id: "email", header: "Email", sortKey: "email", cell: (c) => c.email ?? "" },
-  { id: "phone", header: "Phone", sortKey: "phone", cell: (c) => c.phone ?? "" },
-  { id: "status", header: "Status", sortKey: "status", cell: (c) => <StatusBadge status={c.status} /> },
+  {
+    id: "job_title",
+    header: "Job title",
+    sortKey: "job_title",
+    cell: (c) => c.job_title ?? "",
+  },
+  {
+    id: "email",
+    header: "Email",
+    sortKey: "email",
+    cell: (c) => c.email ?? "",
+  },
+  {
+    id: "phone",
+    header: "Phone",
+    sortKey: "phone",
+    cell: (c) => c.phone ?? "",
+  },
+  {
+    id: "status",
+    header: "Status",
+    sortKey: "status",
+    cell: (c) => <StatusBadge status={c.status} />,
+  },
 ];
 
 export function ContactsPage() {
@@ -52,7 +81,11 @@ export function ContactsPage() {
           value={table.search}
           onChange={(e) => table.setSearch(e.target.value)}
         />
-        <select aria-label="Filter by status" value={table.filter} onChange={(e) => table.setFilter(e.target.value)}>
+        <select
+          aria-label="Filter by status"
+          value={table.filter}
+          onChange={(e) => table.setFilter(e.target.value)}
+        >
           <option value="">All statuses</option>
           {CONTACT_STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -76,23 +109,40 @@ export function ContactsPage() {
         error={list.isError ? list.error.message : null}
         onRetry={() => list.refetch()}
         emptyText={
-          table.q || table.filter ? "No contacts match those filters." : "No contacts yet. Add a contact."
+          table.q || table.filter
+            ? "No contacts match those filters."
+            : "No contacts yet. Add a contact."
         }
         rowKey={(c) => c.id}
         rowHref={(c) => `/contacts/${c.id}`}
         actions={(c) => (
           <>
-            <button type="button" className="btn link" onClick={() => setEditing(c)}>
+            <button
+              type="button"
+              className="btn link"
+              onClick={() => setEditing(c)}
+            >
               Edit
             </button>
-            <button type="button" className="btn link danger" onClick={() => setDeleting(c.id)}>
+            <button
+              type="button"
+              className="btn link danger"
+              onClick={() => setDeleting(c.id)}
+            >
               Delete
             </button>
           </>
         )}
       />
-      {editing && <ContactForm contact={editing === "new" ? undefined : editing} onClose={() => setEditing(null)} />}
-      {deleting !== null && <DeleteContactDialog id={deleting} onClose={() => setDeleting(null)} />}
+      {editing && (
+        <ContactForm
+          contact={editing === "new" ? undefined : editing}
+          onClose={() => setEditing(null)}
+        />
+      )}
+      {deleting !== null && (
+        <DeleteContactDialog id={deleting} onClose={() => setDeleting(null)} />
+      )}
     </>
   );
 }

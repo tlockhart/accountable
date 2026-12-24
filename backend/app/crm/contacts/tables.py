@@ -29,7 +29,9 @@ contacts = Table(
     Column("status", String, nullable=False, server_default="lead"),
     Column("created_at", DateTime, nullable=False),
     Column("updated_at", DateTime, nullable=False),
-    CheckConstraint("status in ('lead', 'qualified', 'customer')", name="ck_contact_status"),
+    CheckConstraint(
+        "status in ('lead', 'qualified', 'customer')", name="ck_contact_status"
+    ),
     Index("ix_contacts_organization_id", "organization_id"),
     Index("ix_contacts_status", "status"),
 )

@@ -1,6 +1,15 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { api, withQuery } from "../../shared/api/client";
-import type { Activity, Dashboard, DashboardPeriod } from "../../shared/api/types";
+import type {
+  Activity,
+  Dashboard,
+  DashboardPeriod,
+} from "../../shared/api/types";
 
 export const PERIOD_OPTIONS: { value: DashboardPeriod; label: string }[] = [
   { value: "this_month", label: "This month" },
@@ -21,7 +30,8 @@ export function useDashboard(period: DashboardPeriod) {
 export function useMarkFollowUpDone() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => api.patch<Activity>(`/activities/${id}`, { follow_up_done: true }),
+    mutationFn: (id: number) =>
+      api.patch<Activity>(`/activities/${id}`, { follow_up_done: true }),
     onSuccess: () => queryClient.invalidateQueries(),
   });
 }

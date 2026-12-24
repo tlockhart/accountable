@@ -15,7 +15,9 @@ def not_found(what: str) -> ApiError:
     return ApiError(404, f"{what} not found")
 
 
-def invalid(fields: dict[str, str], detail: str = "Some fields need attention") -> ApiError:
+def invalid(
+    fields: dict[str, str], detail: str = "Some fields need attention"
+) -> ApiError:
     return ApiError(422, detail, fields)
 
 

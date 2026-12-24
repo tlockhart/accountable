@@ -44,5 +44,7 @@ def delete_contact(contact_id: int, conn: Conn):
 
 
 @router.get("/options/contacts")
-def contact_options(conn: Conn, organization_id: int | None = None, q: str | None = None):
+def contact_options(
+    conn: Conn, organization_id: int | None = None, q: str | None = None
+):
     return service.contact_options(conn, organization_id, q)

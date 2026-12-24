@@ -12,7 +12,9 @@ def _stages(client, stage):
 
 def test_new_deal_defaults(api):
     deal = api.deal()
-    assert deal["stage"] == "new" and deal["probability"] == 5 and deal["won_at"] is None
+    assert (
+        deal["stage"] == "new" and deal["probability"] == 5 and deal["won_at"] is None
+    )
 
 
 def test_new_deal_in_a_stage_starts_with_its_probability_unless_entered(api):
@@ -41,22 +43,36 @@ def test_won_lost_close_date_and_won_at_through_patch(client, api):
     dates.set_now(datetime(2026, 6, 15, 15, 0))
     blank = api.deal()
     won = client.patch(f"/api/deals/{blank['id']}", json={"stage": "won"}).json()
-    assert won["close_date"] == dates.today().isoformat() and won["won_at"] and won["probability"] == 100
+    assert (
+        won["close_date"] == dates.today().isoformat()
+        and won["won_at"]
+        and won["probability"] == 100
+    )
     back = client.patch(f"/api/deals/{blank['id']}", json={"stage": "proposal"}).json()
-    assert back["won_at"] is None and back["close_date"] == dates.today().isoformat()  # kept
+    assert (
+        back["won_at"] is None and back["close_date"] == dates.today().isoformat()
+    )  # kept
     again = client.patch(f"/api/deals/{blank['id']}", json={"stage": "won"}).json()
     assert again["won_at"] is not None
 
     dated = api.deal(close_date="2026-01-31")
     lost = client.patch(f"/api/deals/{dated['id']}", json={"stage": "lost"}).json()
-    assert lost["close_date"] == "2026-01-31" and lost["probability"] == 0 and lost["won_at"] is None
+    assert (
+        lost["close_date"] == "2026-01-31"
+        and lost["probability"] == 0
+        and lost["won_at"] is None
+    )
 
 
 def test_patch_stage_change_writes_a_timeline_entry(client, api):
     deal = api.deal()
     client.patch(f"/api/deals/{deal['id']}", json={"stage": "proposal"})
     entry = client.get(f"/api/deals/{deal['id']}/timeline").json()["items"][0]
-    assert (entry["kind"], entry["from_stage"], entry["to_stage"]) == ("stage_change", "new", "proposal")
+    assert (entry["kind"], entry["from_stage"], entry["to_stage"]) == (
+        "stage_change",
+        "new",
+        "proposal",
+    )
 
 
 def test_late_flag_and_expected_revenue(client, api):
@@ -70,8 +86,12 @@ def test_late_flag_and_expected_revenue(client, api):
 
 # --- move and ordering ------------------------------------------------------
 
+
 def _move(client, deal, stage, before=None, after=None):
-    r = client.post(f"/api/deals/{deal['id']}/move", json={"stage": stage, "before_id": before, "after_id": after})
+    r = client.post(
+        f"/api/deals/{deal['id']}/move",
+        json={"stage": stage, "before_id": before, "after_id": after},
+    )
     assert r.status_code == 200, r.text
     return r.json()
 
@@ -94,9 +114,17 @@ def test_move_returns_updated_totals(client, api):
     assert columns["proposal"]["total_value"] == 100_000
     assert columns["proposal"]["expected_revenue"] == 40_000
     assert columns["new"]["total_value"] == 50_000
-    assert body["open_total_value"] == 150_000 and body["open_expected_revenue"] == 40_000 + 2_500
+    assert (
+        body["open_total_value"] == 150_000
+        and body["open_expected_revenue"] == 40_000 + 2_500
+    )
     _move(client, b, "won")
-    assert client.post(f"/api/deals/{b['id']}/move", json={"stage": "won"}).json()["open_total_value"] == 100_000
+    assert (
+        client.post(f"/api/deals/{b['id']}/move", json={"stage": "won"}).json()[
+            "open_total_value"
+        ]
+        == 100_000
+    )
 
 
 def test_drop_between_first_and_last(client, api):
@@ -110,20 +138,26 @@ def test_drop_between_first_and_last(client, api):
     assert _stages(client, "new") == [a["id"], c["id"], b["id"]]
 
 
-def test_drop_in_another_column_between_cards_and_no_stage_entry_within_a_column(client, api):
+def test_drop_in_another_column_between_cards_and_no_stage_entry_within_a_column(
+    client, api
+):
     p1, p2 = api.deal("p1", stage="proposal"), api.deal("p2", stage="proposal")
     mover = api.deal("m")
     _move(client, mover, "proposal", before=p2["id"], after=p1["id"])
     assert _stages(client, "proposal") == [p1["id"], mover["id"], p2["id"]]
     _move(client, mover, "proposal", before=p1["id"])
-    assert len(client.get(f"/api/deals/{mover['id']}/timeline").json()["items"]) == 1  # only the first move
+    assert (
+        len(client.get(f"/api/deals/{mover['id']}/timeline").json()["items"]) == 1
+    )  # only the first move
 
 
 def test_positions_that_get_too_close_are_renumbered(client, api):
     a, b, c = (api.deal(n) for n in "abc")
     with db.get_engine().begin() as conn:
         conn.execute(update(deals).where(deals.c.id == a["id"]).values(position=1.0))
-        conn.execute(update(deals).where(deals.c.id == b["id"]).values(position=1.0000001))
+        conn.execute(
+            update(deals).where(deals.c.id == b["id"]).values(position=1.0000001)
+        )
         conn.execute(update(deals).where(deals.c.id == c["id"]).values(position=5.0))
     _move(client, c, "new", before=b["id"], after=a["id"])
     cards = client.get("/api/pipeline/new/cards").json()["items"]
@@ -135,7 +169,9 @@ def test_positions_that_get_too_close_are_renumbered(client, api):
 def test_a_neighbour_from_another_column_is_rejected(client, api):
     a = api.deal("a")
     other = api.deal("other", stage="won")
-    r = client.post(f"/api/deals/{a['id']}/move", json={"stage": "new", "after_id": other["id"]})
+    r = client.post(
+        f"/api/deals/{a['id']}/move", json={"stage": "new", "after_id": other["id"]}
+    )
     assert r.status_code == 422
 
 
@@ -158,7 +194,10 @@ def test_move_to_won_matches_the_patch_rules(client, api):
     dates.set_now(datetime(2026, 6, 15, 15, 0))
     deal = api.deal()
     won = _move(client, deal, "won")["deal"]
-    assert won["won_at"] == "2026-06-15T15:00:00Z" and won["close_date"] == dates.today().isoformat()
+    assert (
+        won["won_at"] == "2026-06-15T15:00:00Z"
+        and won["close_date"] == dates.today().isoformat()
+    )
     back = _move(client, deal, "negotiation")["deal"]
     assert back["won_at"] is None and back["close_date"] == dates.today().isoformat()
 

@@ -12,7 +12,10 @@ from app.main import app
 
 def counts():
     with db.get_engine().connect() as c:
-        return [c.scalar(select(func.count()).select_from(t)) for t in (organizations, contacts, deals, activities)]
+        return [
+            c.scalar(select(func.count()).select_from(t))
+            for t in (organizations, contacts, deals, activities)
+        ]
 
 
 def test_sample_data_shape(client):
@@ -20,8 +23,15 @@ def test_sample_data_shape(client):
     orgs, ppl, dls, acts = counts()
     assert (orgs, ppl, dls, acts) == (12, 30, 40, 60)
     with db.get_engine().connect() as c:
-        assert c.scalar(select(func.count(func.distinct(organizations.c.industry)))) >= 6
-        assert {r[0] for r in c.execute(select(contacts.c.status))} == {"lead", "qualified", "customer"}
+        industries = c.scalar(
+            select(func.count(func.distinct(organizations.c.industry)))
+        )
+        assert industries is not None and industries >= 6
+        assert {r[0] for r in c.execute(select(contacts.c.status))} == {
+            "lead",
+            "qualified",
+            "customer",
+        }
         assert {r[0] for r in c.execute(select(deals.c.stage))} == set(STAGES)
         won = c.execute(select(deals.c.won_at).where(deals.c.stage == "won")).fetchall()
         assert all(r[0] is not None for r in won)

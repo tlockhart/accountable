@@ -52,7 +52,6 @@ export function Column({
     <>
       <section
         ref={setNodeRef}
-        role="region"
         aria-label={label}
         className={`board-col${isOver ? " is-over" : ""}`}
         style={{ "--c": STAGE_COLOR[stage] } as React.CSSProperties}

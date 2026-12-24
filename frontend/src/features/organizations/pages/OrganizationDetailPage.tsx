@@ -3,7 +3,12 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "../../../shared/api/client";
 import { formatMoney } from "../../../shared/lib/money";
 import { StageBadge, StatusBadge } from "../../../shared/ui/Badges";
-import { EmptyState, ErrorState, LoadingState, NotFoundState } from "../../../shared/ui/States";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  NotFoundState,
+} from "../../../shared/ui/States";
 import { Timeline } from "../../activities";
 import { ContactForm } from "../../contacts";
 import { CloseDate, DealForm } from "../../deals";
@@ -21,10 +26,24 @@ export function OrganizationDetailPage() {
   const [addingDeal, setAddingDeal] = useState(false);
 
   if (organization.isError) {
-    if (organization.error instanceof ApiError && organization.error.status === 404) {
-      return <NotFoundState what="organization" to="/organizations" back="Back to organizations" />;
+    if (
+      organization.error instanceof ApiError &&
+      organization.error.status === 404
+    ) {
+      return (
+        <NotFoundState
+          what="organization"
+          to="/organizations"
+          back="Back to organizations"
+        />
+      );
     }
-    return <ErrorState message={organization.error.message} onRetry={() => organization.refetch()} />;
+    return (
+      <ErrorState
+        message={organization.error.message}
+        onRetry={() => organization.refetch()}
+      />
+    );
   }
   if (!organization.data) return <LoadingState />;
   const o = organization.data;
@@ -35,16 +54,32 @@ export function OrganizationDetailPage() {
       <div className="page-head">
         <h1>{o.name}</h1>
         <div className="head-actions">
-          <button type="button" className="btn" onClick={() => setAddingContact(true)}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setAddingContact(true)}
+          >
             Add contact
           </button>
-          <button type="button" className="btn" onClick={() => setAddingDeal(true)}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setAddingDeal(true)}
+          >
             Add deal
           </button>
-          <button type="button" className="btn secondary" onClick={() => setEditing(true)}>
+          <button
+            type="button"
+            className="btn secondary"
+            onClick={() => setEditing(true)}
+          >
             Edit organization
           </button>
-          <button type="button" className="btn ghost danger" onClick={() => setDeleting(true)}>
+          <button
+            type="button"
+            className="btn ghost danger"
+            onClick={() => setDeleting(true)}
+          >
             Delete organization
           </button>
         </div>
@@ -73,7 +108,9 @@ export function OrganizationDetailPage() {
           <section className="panel" aria-label="Contacts">
             <h2>Contacts</h2>
             {o.contacts.length === 0 ? (
-              <EmptyState>No contacts yet. Use Add contact to create one.</EmptyState>
+              <EmptyState>
+                No contacts yet. Use Add contact to create one.
+              </EmptyState>
             ) : (
               <ul className="mini-list">
                 {o.contacts.map((c) => (
@@ -98,7 +135,8 @@ export function OrganizationDetailPage() {
                   <li key={d.id}>
                     <Link to={`/deals/${d.id}`}>{d.name}</Link>
                     <span>
-                      <StageBadge stage={d.stage} /> {formatMoney(d.value_cents)} <CloseDate deal={d} />
+                      <StageBadge stage={d.stage} />{" "}
+                      {formatMoney(d.value_cents)} <CloseDate deal={d} />
                     </span>
                   </li>
                 ))}
@@ -111,9 +149,21 @@ export function OrganizationDetailPage() {
           <Timeline key={id} kind="organizations" id={id} organizationId={id} />
         </section>
       </div>
-      {editing && <OrganizationForm organization={o} onClose={() => setEditing(false)} />}
-      {addingContact && <ContactForm defaultOrganization={self} onClose={() => setAddingContact(false)} />}
-      {addingDeal && <DealForm defaults={{ organization: self }} onClose={() => setAddingDeal(false)} />}
+      {editing && (
+        <OrganizationForm organization={o} onClose={() => setEditing(false)} />
+      )}
+      {addingContact && (
+        <ContactForm
+          defaultOrganization={self}
+          onClose={() => setAddingContact(false)}
+        />
+      )}
+      {addingDeal && (
+        <DealForm
+          defaults={{ organization: self }}
+          onClose={() => setAddingDeal(false)}
+        />
+      )}
       {deleting && (
         <DeleteOrganizationDialog
           id={id}

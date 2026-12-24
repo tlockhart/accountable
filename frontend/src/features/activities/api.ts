@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { api, withQuery } from "../../shared/api/client";
 import type { Activity, Page } from "../../shared/api/types";
 
@@ -7,7 +12,8 @@ export type TimelineKind = "organizations" | "contacts" | "deals";
 export function useTimeline(kind: TimelineKind, id: number, page: number) {
   return useQuery({
     queryKey: ["timeline", kind, id, page],
-    queryFn: () => api.get<Page<Activity>>(withQuery(`/${kind}/${id}/timeline`, { page })),
+    queryFn: () =>
+      api.get<Page<Activity>>(withQuery(`/${kind}/${id}/timeline`, { page })),
     placeholderData: keepPreviousData,
   });
 }
@@ -15,8 +21,16 @@ export function useTimeline(kind: TimelineKind, id: number, page: number) {
 export function useSaveActivity() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, body }: { id?: number; body: Record<string, unknown> }) =>
-      id ? api.patch<Activity>(`/activities/${id}`, body) : api.post<Activity>("/activities", body),
+    mutationFn: ({
+      id,
+      body,
+    }: {
+      id?: number;
+      body: Record<string, unknown>;
+    }) =>
+      id
+        ? api.patch<Activity>(`/activities/${id}`, body)
+        : api.post<Activity>("/activities", body),
     onSuccess: () => client.invalidateQueries(),
   });
 }

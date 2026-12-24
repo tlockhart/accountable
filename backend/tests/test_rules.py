@@ -15,17 +15,33 @@ NOW = datetime(2026, 6, 15, 12, 0)
 
 @pytest.mark.parametrize(
     "stage,probability",
-    [("new", 5), ("qualified", 20), ("proposal", 40), ("negotiation", 70), ("won", 100), ("lost", 0)],
+    [
+        ("new", 5),
+        ("qualified", 20),
+        ("proposal", 40),
+        ("negotiation", 70),
+        ("won", 100),
+        ("lost", 0),
+    ],
 )
 def test_default_probability_per_stage(stage, probability):
     assert STAGE_PROBABILITY[stage] == probability
-    assert stage_effects("new", stage, None, None, TODAY, NOW)["probability"] == probability
+    assert (
+        stage_effects("new", stage, None, None, TODAY, NOW)["probability"]
+        == probability
+    )
 
 
 def test_won_and_lost_fill_a_blank_close_date_but_keep_an_entered_one():
-    assert stage_effects("proposal", "won", None, None, TODAY, NOW)["close_date"] == TODAY
-    assert stage_effects("proposal", "lost", None, None, TODAY, NOW)["close_date"] == TODAY
-    assert "close_date" not in stage_effects("proposal", "won", date(2026, 1, 1), None, TODAY, NOW)
+    assert (
+        stage_effects("proposal", "won", None, None, TODAY, NOW)["close_date"] == TODAY
+    )
+    assert (
+        stage_effects("proposal", "lost", None, None, TODAY, NOW)["close_date"] == TODAY
+    )
+    assert "close_date" not in stage_effects(
+        "proposal", "won", date(2026, 1, 1), None, TODAY, NOW
+    )
 
 
 def test_won_at_is_set_cleared_and_set_again():

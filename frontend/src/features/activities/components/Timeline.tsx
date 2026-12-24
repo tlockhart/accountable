@@ -4,7 +4,11 @@ import type { Activity, ActivityKind } from "../../../shared/api/types";
 import { formatDateTime } from "../../../shared/lib/dates";
 import { STAGE_LABEL } from "../../../shared/lib/stages";
 import { ConfirmDialog } from "../../../shared/ui/ConfirmDialog";
-import { EmptyState, ErrorState, LoadingState } from "../../../shared/ui/States";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from "../../../shared/ui/States";
 import { Pager } from "../../../shared/ui/Pager";
 import { useDeleteActivity, useTimeline, type TimelineKind } from "../api";
 import "../activities.css";
@@ -57,14 +61,22 @@ export function Timeline({ kind, id, organizationId = null }: Props) {
   const timeline = useTimeline(kind, id, page);
   const remove = useDeleteActivity();
 
-  if (timeline.isError) return <ErrorState message={timeline.error.message} onRetry={() => timeline.refetch()} />;
+  if (timeline.isError)
+    return (
+      <ErrorState
+        message={timeline.error.message}
+        onRetry={() => timeline.refetch()}
+      />
+    );
   if (!timeline.data) return <LoadingState label="Loading activity…" />;
   const { items, total, page_size } = timeline.data;
 
   return (
     <>
       {items.length === 0 ? (
-        <EmptyState>No activity yet. Use Log activity to add the first entry.</EmptyState>
+        <EmptyState>
+          No activity yet. Use Log activity to add the first entry.
+        </EmptyState>
       ) : (
         <ul className="timeline" aria-label="Timeline">
           {items.map((a) => (
@@ -79,14 +91,26 @@ export function Timeline({ kind, id, organizationId = null }: Props) {
                     : a.description}
                 </p>
                 <div className="timeline-meta">
-                  <time dateTime={a.occurred_at}>{formatDateTime(a.occurred_at)}</time>
-                  {a.deal_id && <Link to={`/deals/${a.deal_id}`}>{a.deal_name}</Link>}
-                  {a.contact_id && <Link to={`/contacts/${a.contact_id}`}>{a.contact_name}</Link>}
+                  <time dateTime={a.occurred_at}>
+                    {formatDateTime(a.occurred_at)}
+                  </time>
+                  {a.deal_id && (
+                    <Link to={`/deals/${a.deal_id}`}>{a.deal_name}</Link>
+                  )}
+                  {a.contact_id && (
+                    <Link to={`/contacts/${a.contact_id}`}>
+                      {a.contact_name}
+                    </Link>
+                  )}
                   <FollowUpChip activity={a} />
                 </div>
                 {a.kind !== "stage_change" && (
                   <div className="timeline-actions">
-                    <button type="button" className="btn link" onClick={() => setEditing(a)}>
+                    <button
+                      type="button"
+                      className="btn link"
+                      onClick={() => setEditing(a)}
+                    >
                       Edit
                     </button>
                     <button
@@ -106,9 +130,20 @@ export function Timeline({ kind, id, organizationId = null }: Props) {
           ))}
         </ul>
       )}
-      {total > page_size && <Pager page={page} pageSize={page_size} total={total} onPage={setPage} />}
+      {total > page_size && (
+        <Pager
+          page={page}
+          pageSize={page_size}
+          total={total}
+          onPage={setPage}
+        />
+      )}
       {editing && (
-        <ActivityDrawer activity={editing} organizationId={organizationId} onClose={() => setEditing(null)} />
+        <ActivityDrawer
+          activity={editing}
+          organizationId={organizationId}
+          onClose={() => setEditing(null)}
+        />
       )}
       {deleting && (
         <ConfirmDialog

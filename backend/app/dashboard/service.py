@@ -27,7 +27,10 @@ def period_range(period: str, today: date) -> tuple[date, date]:
     elif period == "this_year":
         start, end = date(today.year, 1, 1), date(today.year + 1, 1, 1)
     elif period == "last_12_months":
-        start, end = dates.add_months(first_of_month, -11), dates.add_months(first_of_month, 1)
+        start, end = (
+            dates.add_months(first_of_month, -11),
+            dates.add_months(first_of_month, 1),
+        )
     elif period == "last_year":
         start, end = date(today.year - 1, 1, 1), date(today.year, 1, 1)
     else:
@@ -47,7 +50,10 @@ def months_in_period(start: date, end: date, today: date) -> list[date]:
 
 def _won_by_month(conn: Connection, months: list[date]) -> list[dict]:
     """Bucket won_at into local months using each month's UTC boundaries."""
-    result = [{"month": m.strftime("%Y-%m"), "revenue_cents": 0, "deals_won": 0} for m in months]
+    result = [
+        {"month": m.strftime("%Y-%m"), "revenue_cents": 0, "deals_won": 0}
+        for m in months
+    ]
     if not months:
         return result
     bounds = [dates.local_midnight_utc(m) for m in months]
@@ -60,8 +66,16 @@ def _won_by_month(conn: Connection, months: list[date]) -> list[dict]:
         else_=-1,
     ).label("bucket")
     rows = conn.execute(
-        select(bucket, func.count().label("n"), func.sum(deals.c.value_cents).label("value"))
-        .where(deals.c.stage == "won", deals.c.won_at >= bounds[0], deals.c.won_at < bounds[-1])
+        select(
+            bucket,
+            func.count().label("n"),
+            func.sum(deals.c.value_cents).label("value"),
+        )
+        .where(
+            deals.c.stage == "won",
+            deals.c.won_at >= bounds[0],
+            deals.c.won_at < bounds[-1],
+        )
         .group_by(bucket)
     ).mappings()
     for r in rows:
@@ -72,11 +86,16 @@ def _won_by_month(conn: Connection, months: list[date]) -> list[dict]:
 
 
 def _follow_ups(conn: Connection, today: date) -> dict:
-    open_follow_up = (activities.c.follow_up_on.is_not(None), activities.c.follow_up_done.is_(False))
+    open_follow_up = (
+        activities.c.follow_up_on.is_not(None),
+        activities.c.follow_up_done.is_(False),
+    )
     base = activity_service.item_query().where(*open_follow_up)
     order = (activities.c.follow_up_on, activities.c.id)
     overdue = conn.execute(
-        base.where(activities.c.follow_up_on < today).order_by(*order).limit(FOLLOW_UP_LIMIT)
+        base.where(activities.c.follow_up_on < today)
+        .order_by(*order)
+        .limit(FOLLOW_UP_LIMIT)
     ).mappings()
     upcoming = conn.execute(
         base.where(
@@ -94,15 +113,22 @@ def _follow_ups(conn: Connection, today: date) -> dict:
 
 def _stage_figures(conn: Connection) -> tuple[list[dict], list[dict]]:
     rows = conn.execute(
-        select(deals.c.stage, func.count().label("n"), func.sum(deals.c.value_cents).label("value"))
-        .group_by(deals.c.stage)
+        select(
+            deals.c.stage,
+            func.count().label("n"),
+            func.sum(deals.c.value_cents).label("value"),
+        ).group_by(deals.c.stage)
     ).mappings()
     by_stage = {r["stage"]: (r["n"], int(r["value"] or 0)) for r in rows}
     open_by_stage = [
-        {"stage": s, "count": by_stage.get(s, (0, 0))[0], "value_cents": by_stage.get(s, (0, 0))[1]}
+        {
+            "stage": s,
+            "count": by_stage.get(s, (0, 0))[0],
+            "value_cents": by_stage.get(s, (0, 0))[1],
+        }
         for s in OPEN_STAGES
     ]
-    # A deal counts for every stage up to and including its current one; Lost is left out.
+    # Count each deal through its current stage, but exclude Lost deals.
     reaching = []
     for i, stage in enumerate(REACH_STAGES):
         reached = REACH_STAGES[i:]
@@ -129,7 +155,10 @@ def dashboard(conn: Connection, period: str) -> dict:
     ).mappings()
     return {
         "period": period,
-        "range": {"start": start.isoformat(), "end": dates.days_ahead(end, -1).isoformat()},
+        "range": {
+            "start": start.isoformat(),
+            "end": dates.days_ahead(end, -1).isoformat(),
+        },
         "revenue_won_by_month": by_month,
         "deals_won": sum(m["deals_won"] for m in by_month),
         "revenue_won_cents": sum(m["revenue_cents"] for m in by_month),

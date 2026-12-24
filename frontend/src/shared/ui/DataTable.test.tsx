@@ -10,7 +10,9 @@ const columns: Column<Row>[] = [
   { id: "plain", header: "Plain", cell: () => "x" },
 ];
 
-function setup(overrides: Partial<React.ComponentProps<typeof DataTable<Row>>> = {}) {
+function setup(
+  overrides: Partial<React.ComponentProps<typeof DataTable<Row>>> = {},
+) {
   const props = {
     label: "People",
     columns,
@@ -43,19 +45,27 @@ describe("DataTable", () => {
 
   it("sorts by clicking a heading and shows the order", () => {
     const props = setup();
-    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveAttribute("aria-sort", "ascending");
+    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveAttribute(
+      "aria-sort",
+      "ascending",
+    );
     fireEvent.click(screen.getByRole("button", { name: /Name/ }));
     expect(props.onSort).toHaveBeenCalledWith("name");
   });
 
   it("shows a descending arrow when reversed", () => {
     setup({ order: "desc" });
-    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveAttribute("aria-sort", "descending");
+    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveAttribute(
+      "aria-sort",
+      "descending",
+    );
   });
 
   it("does not make columns without a sort key clickable", () => {
     setup();
-    expect(screen.queryByRole("button", { name: "Plain" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Plain" }),
+    ).not.toBeInTheDocument();
   });
 
   it("pages with Previous and Next", () => {
@@ -74,7 +84,9 @@ describe("DataTable", () => {
 
   it("has designed empty, loading and error states", () => {
     setup({ data: [], total: 0 });
-    expect(screen.getByText("No people yet. Add a person.")).toBeInTheDocument();
+    expect(
+      screen.getByText("No people yet. Add a person."),
+    ).toBeInTheDocument();
   });
 
   it("shows loading before the first data", () => {
@@ -85,7 +97,9 @@ describe("DataTable", () => {
   it("shows an error with a way to try again", () => {
     const onRetry = vi.fn();
     setup({ error: "Can't reach the server.", onRetry });
-    expect(screen.getByRole("alert")).toHaveTextContent("Can't reach the server.");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Can't reach the server.",
+    );
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalled();
   });

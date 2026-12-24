@@ -1,4 +1,3 @@
-
 from app.core import db
 
 from .sample import seed_sample, seed_scale

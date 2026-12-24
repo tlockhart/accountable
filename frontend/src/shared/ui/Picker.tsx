@@ -21,7 +21,18 @@ type PickerProps = {
 
 /** A search box over a list of choices loaded from an options endpoint. */
 export function Picker(props: PickerProps) {
-  const { id, label, value, selectedLabel, onChange, path, params, disabled, hint, error } = props;
+  const {
+    id,
+    label,
+    value,
+    selectedLabel,
+    onChange,
+    path,
+    params,
+    disabled,
+    hint,
+    error,
+  } = props;
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
 
@@ -56,10 +67,16 @@ export function Picker(props: PickerProps) {
           value={value ?? ""}
           disabled={disabled}
           aria-invalid={!!error}
-          onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)}
+          onChange={(e) =>
+            onChange(e.target.value ? Number(e.target.value) : null)
+          }
         >
-          <option value="">{props.required ? `Choose ${label.toLowerCase()}` : "None"}</option>
-          {value !== null && !hasValue && <option value={value}>{selectedLabel ?? `#${value}`}</option>}
+          <option value="">
+            {props.required ? `Choose ${label.toLowerCase()}` : "None"}
+          </option>
+          {value !== null && !hasValue && (
+            <option value={value}>{selectedLabel ?? `#${value}`}</option>
+          )}
           {options.map((o) => (
             <option key={o.id} value={o.id}>
               {o.name}

@@ -2,7 +2,10 @@ import { format, parseISO } from "date-fns";
 
 /** Charts skip their animation when the user prefers reduced motion. */
 export function animationsOn(): boolean {
-  return typeof window.matchMedia !== "function" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    typeof window.matchMedia !== "function" ||
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 export function monthLabel(month: string, long = false): string {

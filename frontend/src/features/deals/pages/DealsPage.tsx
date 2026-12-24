@@ -12,24 +12,62 @@ import { DealForm } from "../components/DealForm";
 import { DeleteDealDialog } from "../components/DeleteDealDialog";
 
 export const dealColumns: Column<Deal>[] = [
-  { id: "name", header: "Name", sortKey: "name", cell: (d) => <Link to={`/deals/${d.id}`}>{d.name}</Link> },
+  {
+    id: "name",
+    header: "Name",
+    sortKey: "name",
+    cell: (d) => <Link to={`/deals/${d.id}`}>{d.name}</Link>,
+  },
   {
     id: "organization",
     header: "Organization",
     sortKey: "organization_name",
     cell: (d) =>
-      d.organization_id ? <Link to={`/organizations/${d.organization_id}`}>{d.organization_name}</Link> : "",
+      d.organization_id ? (
+        <Link to={`/organizations/${d.organization_id}`}>
+          {d.organization_name}
+        </Link>
+      ) : (
+        ""
+      ),
   },
   {
     id: "contact",
     header: "Contact",
     sortKey: "contact_name",
-    cell: (d) => (d.contact_id ? <Link to={`/contacts/${d.contact_id}`}>{d.contact_name}</Link> : ""),
+    cell: (d) =>
+      d.contact_id ? (
+        <Link to={`/contacts/${d.contact_id}`}>{d.contact_name}</Link>
+      ) : (
+        ""
+      ),
   },
-  { id: "stage", header: "Stage", sortKey: "stage", cell: (d) => <StageBadge stage={d.stage} /> },
-  { id: "value", header: "Value", sortKey: "value_cents", numeric: true, cell: (d) => formatMoney(d.value_cents) },
-  { id: "probability", header: "Probability", sortKey: "probability", numeric: true, cell: (d) => `${d.probability}%` },
-  { id: "close", header: "Close date", sortKey: "close_date", cell: (d) => <CloseDate deal={d} /> },
+  {
+    id: "stage",
+    header: "Stage",
+    sortKey: "stage",
+    cell: (d) => <StageBadge stage={d.stage} />,
+  },
+  {
+    id: "value",
+    header: "Value",
+    sortKey: "value_cents",
+    numeric: true,
+    cell: (d) => formatMoney(d.value_cents),
+  },
+  {
+    id: "probability",
+    header: "Probability",
+    sortKey: "probability",
+    numeric: true,
+    cell: (d) => `${d.probability}%`,
+  },
+  {
+    id: "close",
+    header: "Close date",
+    sortKey: "close_date",
+    cell: (d) => <CloseDate deal={d} />,
+  },
 ];
 
 export function DealsPage() {
@@ -61,7 +99,11 @@ export function DealsPage() {
           value={table.search}
           onChange={(e) => table.setSearch(e.target.value)}
         />
-        <select aria-label="Filter by stage" value={table.filter} onChange={(e) => table.setFilter(e.target.value)}>
+        <select
+          aria-label="Filter by stage"
+          value={table.filter}
+          onChange={(e) => table.setFilter(e.target.value)}
+        >
           <option value="">All stages</option>
           {STAGES.map((s) => (
             <option key={s} value={s}>
@@ -84,22 +126,41 @@ export function DealsPage() {
         loading={list.isLoading}
         error={list.isError ? list.error.message : null}
         onRetry={() => list.refetch()}
-        emptyText={table.q || table.filter ? "No deals match those filters." : "No deals yet. Add a deal."}
+        emptyText={
+          table.q || table.filter
+            ? "No deals match those filters."
+            : "No deals yet. Add a deal."
+        }
         rowKey={(d) => d.id}
         rowHref={(d) => `/deals/${d.id}`}
         actions={(d) => (
           <>
-            <button type="button" className="btn link" onClick={() => setEditing(d)}>
+            <button
+              type="button"
+              className="btn link"
+              onClick={() => setEditing(d)}
+            >
               Edit
             </button>
-            <button type="button" className="btn link danger" onClick={() => setDeleting(d.id)}>
+            <button
+              type="button"
+              className="btn link danger"
+              onClick={() => setDeleting(d.id)}
+            >
               Delete
             </button>
           </>
         )}
       />
-      {editing && <DealForm deal={editing === "new" ? undefined : editing} onClose={() => setEditing(null)} />}
-      {deleting !== null && <DeleteDealDialog id={deleting} onClose={() => setDeleting(null)} />}
+      {editing && (
+        <DealForm
+          deal={editing === "new" ? undefined : editing}
+          onClose={() => setEditing(null)}
+        />
+      )}
+      {deleting !== null && (
+        <DeleteDealDialog id={deleting} onClose={() => setDeleting(null)} />
+      )}
     </>
   );
 }

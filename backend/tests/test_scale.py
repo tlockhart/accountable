@@ -38,6 +38,9 @@ def test_screens_load_in_about_a_second(big, path):
 def test_a_move_completes_in_about_a_second(big):
     cards = big.get("/api/pipeline/new/cards?page=3").json()["items"]
     start = time.perf_counter()
-    r = big.post(f"/api/deals/{cards[5]['id']}/move", json={"stage": "proposal", "after_id": None, "before_id": None})
+    r = big.post(
+        f"/api/deals/{cards[5]['id']}/move",
+        json={"stage": "proposal", "after_id": None, "before_id": None},
+    )
     assert r.status_code == 200
     assert time.perf_counter() - start < LIMIT_SECONDS

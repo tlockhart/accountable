@@ -7,7 +7,8 @@ const DARK_TEXT = new Set(["qualified", "proposal", "negotiation"]);
 
 export function Funnel({ data }: { data?: Dashboard }) {
   const rows = data?.value_reaching_stage ?? [];
-  const empty = data && rows.every((r) => r.count === 0) ? "No deals yet." : null;
+  const empty =
+    data && rows.every((r) => r.count === 0) ? "No deals yet." : null;
   return (
     <Panel title="Value reaching each stage" loading={!data} empty={empty}>
       <ol className="funnel">

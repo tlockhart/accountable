@@ -1,7 +1,13 @@
 import type { DashboardPeriod } from "../../../shared/api/types";
 import { PERIOD_OPTIONS } from "../api";
 
-export function PeriodPicker({ value, onChange }: { value: DashboardPeriod; onChange: (p: DashboardPeriod) => void }) {
+export function PeriodPicker({
+  value,
+  onChange,
+}: {
+  value: DashboardPeriod;
+  onChange: (p: DashboardPeriod) => void;
+}) {
   return (
     <select
       className="period-picker"

@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from collections.abc import Mapping
 from typing import Annotated
 
 from fastapi import Depends, Query
@@ -38,7 +39,12 @@ def contains(columns: list[ColumnElement], text: str | None) -> ColumnElement | 
     return or_(*[col.ilike(f"%{escaped}%", escape="\\") for col in columns])
 
 
-def order_clause(params: ListParams, sort_map: dict[str, ColumnElement], default: str, id_col):
+def order_clause(
+    params: ListParams,
+    sort_map: Mapping[str, ColumnElement],
+    default: str,
+    id_col,
+):
     key = params.sort or default
     if key not in sort_map:
         raise invalid({"sort": f"Sort by one of: {', '.join(sort_map)}"})
@@ -48,6 +54,12 @@ def order_clause(params: ListParams, sort_map: dict[str, ColumnElement], default
 
 
 def fetch_page(conn: Connection, stmt: Select, page: int, page_size: int) -> dict:
-    total = conn.scalar(select(func.count()).select_from(stmt.order_by(None).subquery()))
-    rows = conn.execute(stmt.limit(page_size).offset((page - 1) * page_size)).mappings().all()
+    total = conn.scalar(
+        select(func.count()).select_from(stmt.order_by(None).subquery())
+    )
+    rows = (
+        conn.execute(stmt.limit(page_size).offset((page - 1) * page_size))
+        .mappings()
+        .all()
+    )
     return {"items": rows, "total": total, "page": page, "page_size": page_size}

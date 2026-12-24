@@ -30,7 +30,13 @@ const overdue = activity({
   follow_up_on: "2026-03-01",
   follow_up_overdue: true,
 });
-const comingUp = activity({ id: 12, description: "Call back about contract", contact_id: 4, contact_name: "Ana Diaz", follow_up_on: "2099-01-05" });
+const comingUp = activity({
+  id: 12,
+  description: "Call back about contract",
+  contact_id: 4,
+  contact_name: "Ana Diaz",
+  follow_up_on: "2099-01-05",
+});
 
 const sample: Dashboard = {
   period: "this_year",
@@ -59,12 +65,29 @@ const sample: Dashboard = {
   ],
   follow_ups: { overdue: [overdue], coming_up: [comingUp] },
   recent_activity: [
-    activity({ id: 21, kind: "stage_change", deal_id: 3, deal_name: "Acme renewal", from_stage: "proposal", to_stage: "negotiation", description: "" }),
-    activity({ id: 22, kind: "note", description: "Left a voicemail", contact_id: 4, contact_name: "Ana Diaz" }),
+    activity({
+      id: 21,
+      kind: "stage_change",
+      deal_id: 3,
+      deal_name: "Acme renewal",
+      from_stage: "proposal",
+      to_stage: "negotiation",
+      description: "",
+    }),
+    activity({
+      id: 22,
+      kind: "note",
+      description: "Left a voicemail",
+      contact_id: 4,
+      contact_name: "Ana Diaz",
+    }),
   ],
 };
 
-const empty: Dashboard = { ...sample, follow_ups: { overdue: [], coming_up: [] } };
+const empty: Dashboard = {
+  ...sample,
+  follow_ups: { overdue: [], coming_up: [] },
+};
 
 describe("DashboardPage", () => {
   it("shows the headline figures, stage panels and activity", async () => {
@@ -75,33 +98,53 @@ describe("DashboardPage", () => {
     await screen.findByText("US$60,000", { selector: ".tile-value" });
     expect(tile("Deals won").getByText("3")).toBeInTheDocument();
     expect(tile("Revenue won").getByText("US$60,000")).toBeInTheDocument();
-    expect(tile("Open pipeline value").getByText("US$95,000")).toBeInTheDocument();
+    expect(
+      tile("Open pipeline value").getByText("US$95,000"),
+    ).toBeInTheDocument();
     expect(tile("Expected revenue").getByText("US$31,000")).toBeInTheDocument();
 
-    const pipeline = within(screen.getByRole("region", { name: "Open pipeline by stage" }));
+    const pipeline = within(
+      screen.getByRole("region", { name: "Open pipeline by stage" }),
+    );
     expect(pipeline.getByText("US$40,000")).toBeInTheDocument();
     expect(pipeline.getByText("2 deals")).toBeInTheDocument();
 
-    const funnel = within(screen.getByRole("region", { name: "Value reaching each stage" }));
+    const funnel = within(
+      screen.getByRole("region", { name: "Value reaching each stage" }),
+    );
     expect(funnel.getByText("US$155,000")).toBeInTheDocument();
     expect(funnel.getByText("Won")).toBeInTheDocument();
     expect(funnel.getByText("US$60,000")).toBeInTheDocument();
 
-    expect(screen.getByRole("img", { name: /Revenue won by month.*Feb 2026: US\$48,000/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: /Revenue won by month.*Feb 2026: US\$48,000/,
+      }),
+    ).toBeInTheDocument();
 
-    const recent = within(screen.getByRole("region", { name: "Recent activity" }));
-    expect(recent.getByText(/Moved from Proposal to Negotiation/)).toBeInTheDocument();
+    const recent = within(
+      screen.getByRole("region", { name: "Recent activity" }),
+    );
+    expect(
+      recent.getByText(/Moved from Proposal to Negotiation/),
+    ).toBeInTheDocument();
     expect(recent.getByText(/Left a voicemail/)).toBeInTheDocument();
   });
 
   it("lists overdue and coming up follow-ups separately", async () => {
     mockApi({ "GET /dashboard": sample });
     renderWithProviders(<DashboardPage />);
-    const panel = within(await screen.findByRole("region", { name: "Follow-ups" }));
+    const panel = within(
+      await screen.findByRole("region", { name: "Follow-ups" }),
+    );
     await panel.findByText("Send revised quote");
     expect(panel.getByRole("heading", { name: "Overdue" })).toBeInTheDocument();
-    expect(panel.getByRole("heading", { name: "Coming up" })).toBeInTheDocument();
-    expect(panel.getByText(/Overdue/, { selector: "strong" })).toBeInTheDocument();
+    expect(
+      panel.getByRole("heading", { name: "Coming up" }),
+    ).toBeInTheDocument();
+    expect(
+      panel.getByText(/Overdue/, { selector: "strong" }),
+    ).toBeInTheDocument();
     expect(panel.getByText("Call back about contract")).toBeInTheDocument();
   });
 
@@ -111,20 +154,36 @@ describe("DashboardPage", () => {
     await screen.findByRole("group", { name: "Deals won" });
     expect(calls[0].path).toBe("/dashboard?period=this_year");
     await userEvent.selectOptions(screen.getByLabelText("Period"), "last_year");
-    await waitFor(() => expect(calls.some((c) => c.path === "/dashboard?period=last_year")).toBe(true));
+    await waitFor(() =>
+      expect(calls.some((c) => c.path === "/dashboard?period=last_year")).toBe(
+        true,
+      ),
+    );
   });
 
   it("marks a follow-up done and drops the row after the refetch", async () => {
     let gets = 0;
     const { calls } = mockApi({
-      "GET /dashboard": () => (++gets === 1 ? sample : { ...sample, follow_ups: { overdue: [], coming_up: [comingUp] } }),
+      "GET /dashboard": () =>
+        ++gets === 1
+          ? sample
+          : { ...sample, follow_ups: { overdue: [], coming_up: [comingUp] } },
       "PATCH /activities/11": { ...overdue, follow_up_done: true },
     });
     renderWithProviders(<DashboardPage />);
-    await userEvent.click(await screen.findByRole("button", { name: "Mark follow-up done: Send revised quote" }));
-    await waitFor(() => expect(screen.queryByText("Send revised quote")).not.toBeInTheDocument());
+    await userEvent.click(
+      await screen.findByRole("button", {
+        name: "Mark follow-up done: Send revised quote",
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByText("Send revised quote")).not.toBeInTheDocument(),
+    );
     const patch = calls.find((c) => c.method === "PATCH");
-    expect(patch).toMatchObject({ path: "/activities/11", body: { follow_up_done: true } });
+    expect(patch).toMatchObject({
+      path: "/activities/11",
+      body: { follow_up_done: true },
+    });
     expect(screen.getByText("Call back about contract")).toBeInTheDocument();
   });
 
@@ -137,10 +196,17 @@ describe("DashboardPage", () => {
   it("shows an error with a way to retry", async () => {
     let gets = 0;
     mockApi({
-      "GET /dashboard": () => (++gets === 1 ? { status: 500, body: { detail: "Boom", fields: {} } } : sample),
+      "GET /dashboard": () =>
+        ++gets === 1
+          ? { status: 500, body: { detail: "Boom", fields: {} } }
+          : sample,
     });
     renderWithProviders(<DashboardPage />);
-    await userEvent.click(await screen.findByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("group", { name: "Revenue won" })).toBeInTheDocument();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Try again" }),
+    );
+    expect(
+      await screen.findByRole("group", { name: "Revenue won" }),
+    ).toBeInTheDocument();
   });
 });

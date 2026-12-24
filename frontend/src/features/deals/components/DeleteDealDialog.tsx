@@ -4,10 +4,15 @@ import { plural } from "../../../shared/lib/validation";
 import { DeleteDialog } from "../../../shared/ui/DeleteDialog";
 import { dealsApi } from "../api";
 
-export function DealDeleteMessage({ impact }: { impact: DeleteImpact["deal"] }) {
+export function DealDeleteMessage({
+  impact,
+}: {
+  impact: DeleteImpact["deal"];
+}) {
   return (
     <p>
-      Deleting {impact.name} also deletes its {plural(impact.activities_count, "activity", "activities")}.
+      Deleting {impact.name} also deletes its{" "}
+      {plural(impact.activities_count, "activity", "activities")}.
     </p>
   );
 }

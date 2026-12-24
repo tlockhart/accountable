@@ -17,6 +17,9 @@ dependencies = [
 dev = [
     { name = "httpx" },
     { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+    { name = "ty" },
 ]
 
 [package.metadata]
@@ -31,6 +34,9 @@ requires-dist = [
 dev = [
     { name = "httpx", specifier = ">=0.27" },
     { name = "pytest", specifier = ">=8.3" },
+    { name = "pytest-cov", specifier = ">=6.0" },
+    { name = "ruff", specifier = ">=0.11" },
+    { name = "ty", specifier = ">=1.5.0" },
 ]
 
 [[package]]
@@ -89,6 +95,30 @@ source = { registry = "https://nexus.onefiserv.net/repository/pypi-proxy/simple"
 sdist = { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/colorama/0.4.6/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44" }
 wheels = [
     { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/colorama/0.4.6/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6" },
+]
+
+[[package]]
+name = "coverage"
+version = "7.18.0"
+source = { registry = "https://nexus.onefiserv.net/repository/pypi-proxy/simple" }
+sdist = { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0.tar.gz", hash = "sha256:dd7258fab7dbc3bedcc94d6e9d4431408e390f080687b3463dbee3147715867f" }
+wheels = [
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:4552d064c6779d14705518193da97fc9b373d2ac1713ec463dfc38c95f4e81ad" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:511edacf9589f9df6dfe82bafa270bca89380da897bf4d431e27007b29b4c0dc" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:85930db02b6a00aaf15cb5ba2ac4b58beeeb78a1a639ca98d11ae1cff071078e" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:d1a1a25e4b1090df14e09d75f6d9d72540533861ddc1c42e496aa00a92a49155" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9a63d93b51d8c9b39c202a6a6efe783cbc44264191471e02a50f1a978fbe9cc4" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:9df6c16283323cc1f141773bf89a3f2466156db1ccce19ff885a41b5a47037de" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:04551c389f9941280d58ca7b43fb81c9be68e50e91d6fe020ec0196a69b82b4e" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:1b7aee404e53abeab4dd6985556d5f87a229e8c372dd4fd52704e9f70898317c" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:906976f9915913302d207d6788c83bffcb05307806fc910e6c7eb4f842a225b4" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-musllinux_1_2_ppc64le.whl", hash = "sha256:5731cd3bc436802fd8ebec2913eef852c90e2ed1556684cfbb3665ea932312b8" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:901fe85f528b9054e6aa80e4d05662e9223a95f19406c4a53e56dd12849b57b2" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:290dd85ee7e43a99a110c8e7506eb8f6943b651fb56f02600ba67a4c2f96be53" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-win32.whl", hash = "sha256:7252429bd59b0da6e7f4bb0d0a407eea9e526d358b72feb5a39e0d79ae5f29b3" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-win_amd64.whl", hash = "sha256:87d3f47400b417932abc384b4f9bc3de6e3f2850676efad14d9b634f25d1c5d1" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-cp312-cp312-win_arm64.whl", hash = "sha256:78acddd1aed34874013c9071384616f890c73a2c586d5fca738e94c49e2afb14" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/coverage/7.18.0/coverage-7.18.0-py3-none-any.whl", hash = "sha256:b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185" },
 ]
 
 [[package]]
@@ -281,6 +311,45 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-cov"
+version = "7.1.0"
+source = { registry = "https://nexus.onefiserv.net/repository/pypi-proxy/simple" }
+dependencies = [
+    { name = "coverage" },
+    { name = "pluggy" },
+    { name = "pytest" },
+]
+sdist = { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/pytest-cov/7.1.0/pytest_cov-7.1.0.tar.gz", hash = "sha256:30674f2b5f6351aa09702a9c8c364f6a01c27aae0c1366ae8016160d1efc56b2" }
+wheels = [
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/pytest-cov/7.1.0/pytest_cov-7.1.0-py3-none-any.whl", hash = "sha256:a0461110b7865f9a271aa1b51e516c9a95de9d696734a2f71e3e78f46e1d4678" },
+]
+
+[[package]]
+name = "ruff"
+version = "0.17.8"
+source = { registry = "https://nexus.onefiserv.net/repository/pypi-proxy/simple" }
+sdist = { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8.tar.gz", hash = "sha256:8e95a0096bebf3ac5d6eb70e10ec8c72be80d33591d6edd1c5c6bc999650f248" }
+wheels = [
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-linux_armv6l.whl", hash = "sha256:94fd372d8e90cb23893354cc2225efcc36620659b7ecbb3c993d16c1ef1c0dae" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:2d0b10cb54b8b27767f1d1e4380be7073e35782706b8558b647f06d81769182b" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-macosx_11_0_arm64.whl", hash = "sha256:c868910abb6414d441e2fd2107c26ab535f54989c9801db3779b15a4a35f92df" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:587f1062e2ad0edcee1531ec91658b4fc2380c3773c7ea94db4a4d9348002efe" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:5f911a0f292b81f9c22c5f1631e8aae7eca27a504297a49215af2eb42282bfbd" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:a075991ca59c12f20d78c89e4e461449ef91e5eb723d62aa8a471caaa753c35c" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:4df43606bfb61b83e832f78b561b77b9906e4204699ed55e56b0c5ad1fa7fb4b" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:e38042321446dd24bd5204cab6aac498f01565ee4710d84c0ffaa1bc092a8a24" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:32e7799f9786c9247209890d60192fb13a79dba6fbf3563b4fa36e045e46ec4e" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:fa99ad7d33d49ef792889959f9916ca37cf4ad87f5b796a36ab0dbd3c31c1e40" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:9c84f91cdd882f8ac036c1fb18f9db3dd22f4dd7c8bb3cb293269a2c11aca71c" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-musllinux_1_2_i686.whl", hash = "sha256:6dc7334818f4479f68919e4e18ecc4c17915738c738b7d3124724b64356213f0" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:7e7c2dfccb55165da4030be2bef959aaf5e5d80aa8b4e47c6d37089ef3fcf909" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-win32.whl", hash = "sha256:50575bffb2dca4d030675804713f9530aa96d5051af66311d42e5d791c80fdbe" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-win_amd64.whl", hash = "sha256:8113402adfdac5d658656755bc8c56f457d28a9396aa6668c97d14df7f6a46d2" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ruff/0.17.8/ruff-0.17.8-py3-none-win_arm64.whl", hash = "sha256:905fbc444636ab1625d9344b7a73053224a1012d18341d589cdce69b8f924c04" },
+]
+
+[[package]]
 name = "sqlalchemy"
 version = "2.0.52"
 source = { registry = "https://nexus.onefiserv.net/repository/pypi-proxy/simple" }
@@ -311,6 +380,31 @@ dependencies = [
 sdist = { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/starlette/1.10.0/starlette-1.10.0.tar.gz", hash = "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b" }
 wheels = [
     { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/starlette/1.10.0/starlette-1.10.0-py3-none-any.whl", hash = "sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4" },
+]
+
+[[package]]
+name = "ty"
+version = "1.5.0"
+source = { registry = "https://nexus.onefiserv.net/repository/pypi-proxy/simple" }
+sdist = { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0.tar.gz", hash = "sha256:6644192004f8871890e63e7e1e8784830f710439d1e1ed9d7988a36183fe0b0e" }
+wheels = [
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-linux_armv6l.whl", hash = "sha256:41866df1a80a15c98896193169f4b9464a785f76331002276143825da870debf" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:8108868f6654f3cd495f022d171397995d3490a22ae200e57c569c0778907402" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:ad9f3530a051f37eae87a95abb52fb41d0ebc664c8dfed5e2b151da626423168" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:6e73da1399c70f802c717f1bc2983e5dc86118f80dc63653788a450c166d45b7" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:ae9f730282606f5685072dfb0ebf0a4f43ae24805c1a978d369ed70ec0de3a55" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:ad6e1db46f5ced75676a54796d998ac1a332273a8cd97ed6bb6fa3271a7cf2c9" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:d6e1cb1638b251f669336d674e09a40f59926c072c255264cd9f6b281a392ebb" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:91a475873b1db73774658b3d8af6c5ccc16162012d8470f6af70130a27fdd3d6" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:af44fb4ec1a86f03c1689e45428886a9c1758307ef39af094f143d067534543a" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:974e899d6e80186ddfa19aca388f9483aa25dd23b3d114d2634c2f98d5b8b6f6" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:863714d5126a10890132c4c82d6056e8e87c0971ec89723897bd8ff7bd42a2f7" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:e4b5677666412f3c5b87be967dac91bbd8dfdbe6321738b9d215b8681d556165" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-musllinux_1_2_i686.whl", hash = "sha256:bdbcaa0cf94158e064d1b85769edda6181f1e8eca250765f9034f2f0a71011b7" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:514308f4282bc631150e398b6ee985b2db706f15d61babc44d6d6fd88f4b01c0" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-win32.whl", hash = "sha256:49084437b4a0c782b30ea1b4e31083f23d7719ef9ca078720e8e004bfc444286" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-win_amd64.whl", hash = "sha256:17498058539ef9ba5fc90259ac0e5837f31e98812ffb7c380316aa59ccdab72a" },
+    { url = "https://nexus.onefiserv.net/repository/pypi-proxy/packages/ty/1.5.0/ty-1.5.0-py3-none-win_arm64.whl", hash = "sha256:f0d81d10f852c4c4436846d66de67469e1694713dc815d3219bdda69bc226c58" },
 ]
 
 [[package]]

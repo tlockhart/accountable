@@ -1,6 +1,11 @@
 import type { ContactStatus, Stage } from "../lib/stages";
 
-export type Page<T> = { items: T[]; total: number; page: number; page_size: number };
+export type Page<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+};
 
 export type Organization = {
   id: number;
@@ -83,25 +88,33 @@ export type BoardTotals = {
 };
 
 export type Board = {
-  columns: (BoardColumnTotals & { cards: Deal[]; page: number; page_size: number })[];
+  columns: (BoardColumnTotals & {
+    cards: Deal[];
+    page: number;
+    page_size: number;
+  })[];
 } & Omit<BoardTotals, "columns">;
 
 export type DashboardPeriod =
-  | "this_month"
-  | "this_quarter"
-  | "this_year"
-  | "last_12_months"
-  | "last_year";
+  "this_month" | "this_quarter" | "this_year" | "last_12_months" | "last_year";
 
 export type Dashboard = {
   period: DashboardPeriod;
   range: { start: string; end: string };
-  revenue_won_by_month: { month: string; revenue_cents: number; deals_won: number }[];
+  revenue_won_by_month: {
+    month: string;
+    revenue_cents: number;
+    deals_won: number;
+  }[];
   deals_won: number;
   revenue_won_cents: number;
   open_pipeline_value_cents: number;
   expected_revenue_cents: number;
-  open_pipeline_by_stage: { stage: Stage; count: number; value_cents: number }[];
+  open_pipeline_by_stage: {
+    stage: Stage;
+    count: number;
+    value_cents: number;
+  }[];
   value_reaching_stage: { stage: Stage; count: number; value_cents: number }[];
   follow_ups: { overdue: Activity[]; coming_up: Activity[] };
   recent_activity: Activity[];

@@ -15,9 +15,25 @@ const columns: Column<Organization>[] = [
     sortKey: "name",
     cell: (o) => <Link to={`/organizations/${o.id}`}>{o.name}</Link>,
   },
-  { id: "industry", header: "Industry", sortKey: "industry", cell: (o) => o.industry ?? "" },
-  { id: "website", header: "Website", sortKey: "website", cell: (o) => o.website ?? "" },
-  { id: "contacts", header: "Contacts", sortKey: "contacts_count", numeric: true, cell: (o) => o.contacts_count },
+  {
+    id: "industry",
+    header: "Industry",
+    sortKey: "industry",
+    cell: (o) => o.industry ?? "",
+  },
+  {
+    id: "website",
+    header: "Website",
+    sortKey: "website",
+    cell: (o) => o.website ?? "",
+  },
+  {
+    id: "contacts",
+    header: "Contacts",
+    sortKey: "contacts_count",
+    numeric: true,
+    cell: (o) => o.contacts_count,
+  },
   {
     id: "open_deals",
     header: "Open deals",
@@ -77,24 +93,44 @@ export function OrganizationsPage() {
         loading={list.isLoading}
         error={list.isError ? list.error.message : null}
         onRetry={() => list.refetch()}
-        emptyText={table.q ? "No organizations match that search." : "No organizations yet. Add an organization."}
+        emptyText={
+          table.q
+            ? "No organizations match that search."
+            : "No organizations yet. Add an organization."
+        }
         rowKey={(o) => o.id}
         rowHref={(o) => `/organizations/${o.id}`}
         actions={(o) => (
           <>
-            <button type="button" className="btn link" onClick={() => setEditing(o)}>
+            <button
+              type="button"
+              className="btn link"
+              onClick={() => setEditing(o)}
+            >
               Edit
             </button>
-            <button type="button" className="btn link danger" onClick={() => setDeleting(o.id)}>
+            <button
+              type="button"
+              className="btn link danger"
+              onClick={() => setDeleting(o.id)}
+            >
               Delete
             </button>
           </>
         )}
       />
       {editing && (
-        <OrganizationForm organization={editing === "new" ? undefined : editing} onClose={() => setEditing(null)} />
+        <OrganizationForm
+          organization={editing === "new" ? undefined : editing}
+          onClose={() => setEditing(null)}
+        />
       )}
-      {deleting !== null && <DeleteOrganizationDialog id={deleting} onClose={() => setDeleting(null)} />}
+      {deleting !== null && (
+        <DeleteOrganizationDialog
+          id={deleting}
+          onClose={() => setDeleting(null)}
+        />
+      )}
     </>
   );
 }

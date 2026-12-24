@@ -3,7 +3,11 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "../../../shared/api/client";
 import { formatMoney } from "../../../shared/lib/money";
 import { StageBadge } from "../../../shared/ui/Badges";
-import { ErrorState, LoadingState, NotFoundState } from "../../../shared/ui/States";
+import {
+  ErrorState,
+  LoadingState,
+  NotFoundState,
+} from "../../../shared/ui/States";
 import { ActivityDrawer, Timeline } from "../../activities";
 import { dealsApi } from "../api";
 import { CloseDate } from "../components/CloseDate";
@@ -22,7 +26,9 @@ export function DealDetailPage() {
     if (deal.error instanceof ApiError && deal.error.status === 404) {
       return <NotFoundState what="deal" to="/deals" back="Back to deals" />;
     }
-    return <ErrorState message={deal.error.message} onRetry={() => deal.refetch()} />;
+    return (
+      <ErrorState message={deal.error.message} onRetry={() => deal.refetch()} />
+    );
   }
   if (!deal.data) return <LoadingState />;
   const d = deal.data;
@@ -32,13 +38,25 @@ export function DealDetailPage() {
       <div className="page-head">
         <h1>{d.name}</h1>
         <div className="head-actions">
-          <button type="button" className="btn" onClick={() => setLogging(true)}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setLogging(true)}
+          >
             Log activity
           </button>
-          <button type="button" className="btn secondary" onClick={() => setEditing(true)}>
+          <button
+            type="button"
+            className="btn secondary"
+            onClick={() => setEditing(true)}
+          >
             Edit deal
           </button>
-          <button type="button" className="btn ghost danger" onClick={() => setDeleting(true)}>
+          <button
+            type="button"
+            className="btn ghost danger"
+            onClick={() => setDeleting(true)}
+          >
             Delete deal
           </button>
         </div>
@@ -61,21 +79,42 @@ export function DealDetailPage() {
             <dd>{d.close_date ? <CloseDate deal={d} /> : "Not set"}</dd>
             <dt>Organization</dt>
             <dd>
-              {d.organization_id ? <Link to={`/organizations/${d.organization_id}`}>{d.organization_name}</Link> : "None"}
+              {d.organization_id ? (
+                <Link to={`/organizations/${d.organization_id}`}>
+                  {d.organization_name}
+                </Link>
+              ) : (
+                "None"
+              )}
             </dd>
             <dt>Contact</dt>
-            <dd>{d.contact_id ? <Link to={`/contacts/${d.contact_id}`}>{d.contact_name}</Link> : "None"}</dd>
+            <dd>
+              {d.contact_id ? (
+                <Link to={`/contacts/${d.contact_id}`}>{d.contact_name}</Link>
+              ) : (
+                "None"
+              )}
+            </dd>
           </dl>
         </section>
         <section className="panel" aria-label="Timeline">
           <h2>Timeline</h2>
-          <Timeline key={id} kind="deals" id={id} organizationId={d.organization_id} />
+          <Timeline
+            key={id}
+            kind="deals"
+            id={id}
+            organizationId={d.organization_id}
+          />
         </section>
       </div>
       {editing && <DealForm deal={d} onClose={() => setEditing(false)} />}
       {logging && <ActivityDrawer deal={d} onClose={() => setLogging(false)} />}
       {deleting && (
-        <DeleteDealDialog id={id} onClose={() => setDeleting(false)} onDeleted={() => navigate("/deals")} />
+        <DeleteDealDialog
+          id={id}
+          onClose={() => setDeleting(false)}
+          onDeleted={() => navigate("/deals")}
+        />
       )}
     </>
   );
