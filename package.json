@@ -3,18 +3,24 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": ["frontend"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:api": "uv run --directory backend uvicorn app.main:app --reload --port 8000",
     "dev:web": "npm run dev --workspace frontend",
     "seed": "uv run --directory backend python -m app.seed",
-    "test": "npm run test:api && npm run test:web && npm run test:e2e",
+    "test": "npm run test:unit && npm run test:e2e",
     "test:api": "uv run pytest",
     "test:web": "npm test --workspace frontend",
+    "test:hooks": "node --test .github/hooks/hooks.test.mjs",
     "test:e2e": "playwright test --config e2e/playwright.config.ts",
-    "test:unit": "npm run test:api && npm run test:web",
+    "test:unit": "npm run test:api && npm run test:web && npm run test:hooks",
+    "prepare": "lefthook install",
     "format": "npm run format --workspace frontend && uv run --directory backend ruff format .",
     "format:check": "npm run format:check --workspace frontend && uv run --directory backend ruff format --check .",
     "lint": "npm run lint --workspace frontend && uv run --directory backend ruff check .",
@@ -25,6 +31,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "lefthook": "^2.3.3"
   }
 }

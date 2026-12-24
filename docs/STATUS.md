@@ -36,9 +36,16 @@ First run of the browser tests: `npx playwright install chromium firefox webkit`
 
 `npm run check` passes: 86 backend tests at 94.79% branch-aware coverage, 75 frontend tests at 93.19% statements/lines, 87.31% branches and 80.83% functions, and 141 Playwright tests. ESLint reports one non-failing React Compiler warning for TanStack Table.
 
+- `npm run check:quick` passes after adding the hook tests: 86 backend tests, 75 frontend tests, and 9 hook tests; formatting, lint, type checks, gitleaks, and both coverage thresholds pass.
 - pytest (86 tests, `backend/tests/`): stage rules, move and ordering, validation, duplicates, delete rules, activities, timelines, lists, dashboard (including a non-UTC month boundary), seed, foreign keys, and a 10,000-record timing check. They also pass under other time zones (`TZ=Asia/Tokyo`).
 - Vitest (`frontend/src`, beside the code): formatting, late and overdue logic, forms and validation, table behavior, delete messages, timeline and activity drawer, detail page, pipeline moves and rollback, dashboard panels.
 - Playwright (`e2e/`, 8 areas matching the plan): passes on Playwright's Firefox and Chromium and on the 10,000-record app. Chrome, Edge and WebKit are configured but have not been run (see below).
+
+## Hooks
+
+- `lefthook run pre-commit` passed with a deliberately unformatted staged JavaScript fixture and a matching unstaged fixture. Only the staged file was formatted; lint, types, and gitleaks passed. The Python formatter was skipped because no Python file was staged, and tests are not part of the hook.
+- `npm run test:hooks` passes all 9 event-fixture tests, covering `.env` edit denial, `.env.example` allowance, and the Stop hook blocking a failing quick check once before allowing the next stop without rerunning it.
+- Copilot hooks are configured in `.github/hooks/accountable.json`. VS Code Copilot supports these hooks in public preview with a trusted workspace. The current coding-agent session did not provide a way to verify that the VS Code host loaded and invoked them live; their command behavior and event responses were tested directly.
 
 ## Review findings (branch `mvp` against `main`, per `docs/REVIEW.md`)
 

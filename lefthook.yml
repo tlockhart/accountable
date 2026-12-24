@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: false
+  commands:
+    format-prettier:
+      glob: "*.{css,html,js,jsx,json,md,ts,tsx,yaml,yml}"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    format-python:
+      glob: "*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    lint:
+      run: npm run lint
+    types:
+      run: npm run typecheck
+    gitleaks:
+      run: npm run check:secrets
