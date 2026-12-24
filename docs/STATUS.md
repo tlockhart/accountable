@@ -21,7 +21,7 @@ npm run test:e2e       # Playwright only
 
 GitHub Actions runs `.github/workflows/ci.yml` on every branch push. It scans the repository with Gitleaks before installing Node and uv, then runs `npm run check` and uploads the Playwright report if that check fails.
 
-The checked-in Python lock references a company package mirror that GitHub-hosted runners cannot reach. CI resolves the lock against public PyPI before running the checks; it retains compatible locked versions where available, but its generated lock can differ. The public-PyPI resolution and updated workflow still need verification on a GitHub-hosted runner.
+The checked-in Python lock references a company package mirror that GitHub-hosted runners cannot reach. CI resolves the lock against public PyPI before running the checks; it retains compatible locked versions where available, but its generated lock can differ. Public-PyPI resolution and unit checks passed on GitHub Actions, but Playwright timed out waiting for a web server. The test frontend now explicitly binds to `127.0.0.1`, matching Playwright's health checks even when `localhost` resolves to IPv6; CI also logs web-server startup diagnostics. The fix still needs a GitHub Actions run.
 
 The database is `data/accountable.db` (created and filled with sample data when it doesn't exist). `ACCOUNTABLE_DB` points the backend at another file. The end-to-end tests start their own backend, frontend and database files in `e2e/.data/`, plus a second app with about 10,000 records of each kind for the speed check.
 

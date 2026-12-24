@@ -1,4 +1,10 @@
-import { chromium, defineConfig, devices, webkit, type BrowserType } from "@playwright/test";
+import {
+  chromium,
+  defineConfig,
+  devices,
+  webkit,
+  type BrowserType,
+} from "@playwright/test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,7 +22,7 @@ export const E2E = {
 
 const backend = (port: number) =>
   `uv run --directory backend uvicorn app.main:app --port ${port} --log-level warning`;
-const frontend = "npm run dev --workspace frontend";
+const frontend = "npm run dev --workspace frontend -- --host 127.0.0.1";
 
 // Chrome and Edge are the installed browsers. Where one isn't installed, that project runs on
 // Playwright's own Chromium instead. A browser that can't start at all (WebKit without its system
@@ -24,7 +30,10 @@ const frontend = "npm run dev --workspace frontend";
 // ACCOUNTABLE_E2E_STRICT=1 turns the warning into an error, for CI where all four must run.
 const strict = !!process.env.ACCOUNTABLE_E2E_STRICT;
 
-async function canLaunch(type: BrowserType, channel?: string): Promise<boolean> {
+async function canLaunch(
+  type: BrowserType,
+  channel?: string,
+): Promise<boolean> {
   try {
     const browser = await type.launch(channel ? { channel } : {});
     await browser.close();
@@ -42,16 +51,40 @@ function unavailable(message: string): void {
 const chromeOk = await canLaunch(chromium, "chrome");
 const edgeOk = await canLaunch(chromium, "msedge");
 const webkitOk = await canLaunch(webkit);
-if (!chromeOk) unavailable("Google Chrome isn't installed; the chrome project runs on Playwright's Chromium");
-if (!edgeOk) unavailable("Microsoft Edge isn't installed; the edge project runs on Playwright's Chromium");
-if (!webkitOk) unavailable("WebKit can't start on this machine (run `npx playwright install-deps`); the webkit project is skipped");
+if (!chromeOk)
+  unavailable(
+    "Google Chrome isn't installed; the chrome project runs on Playwright's Chromium",
+  );
+if (!edgeOk)
+  unavailable(
+    "Microsoft Edge isn't installed; the edge project runs on Playwright's Chromium",
+  );
+if (!webkitOk)
+  unavailable(
+    "WebKit can't start on this machine (run `npx playwright install-deps`); the webkit project is skipped",
+  );
 
-const skipped = [...(webkitOk ? [] : ["webkit"]), ...(process.env.ACCOUNTABLE_E2E_SKIP ?? "").split(",").map((s) => s.trim())];
+const skipped = [
+  ...(webkitOk ? [] : ["webkit"]),
+  ...(process.env.ACCOUNTABLE_E2E_SKIP ?? "").split(",").map((s) => s.trim()),
+];
 
 // Each browser project runs the same specs against the app's own database.
 const browsers = [
-  { name: "chrome", use: { ...devices["Desktop Chrome"], ...(chromeOk ? { channel: "chrome" } : {}) } },
-  { name: "edge", use: { ...devices["Desktop Edge"], ...(edgeOk ? { channel: "msedge" } : {}) } },
+  {
+    name: "chrome",
+    use: {
+      ...devices["Desktop Chrome"],
+      ...(chromeOk ? { channel: "chrome" } : {}),
+    },
+  },
+  {
+    name: "edge",
+    use: {
+      ...devices["Desktop Edge"],
+      ...(edgeOk ? { channel: "msedge" } : {}),
+    },
+  },
   { name: "firefox", use: { ...devices["Desktop Firefox"] } },
   { name: "webkit", use: { ...devices["Desktop Safari"] } },
 ].map((p) => ({
@@ -69,7 +102,10 @@ export default defineConfig({
   workers: 1,
   fullyParallel: false,
   retries: 0,
-  reporter: [["list"], ["html", { open: "never", outputFolder: "../playwright-report" }]],
+  reporter: [
+    ["list"],
+    ["html", { open: "never", outputFolder: "../playwright-report" }],
+  ],
   outputDir: "../test-results",
   use: { baseURL: `http://127.0.0.1:${E2E.web}`, trace: "retain-on-failure" },
   projects: [
@@ -77,7 +113,11 @@ export default defineConfig({
     {
       name: "scale",
       testMatch: /scale\.spec\.ts/,
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, baseURL: `http://127.0.0.1:${E2E.scaleWeb}` },
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 900 },
+        baseURL: `http://127.0.0.1:${E2E.scaleWeb}`,
+      },
     },
   ],
   webServer: [
@@ -93,7 +133,10 @@ export default defineConfig({
       command: frontend,
       url: `http://127.0.0.1:${E2E.web}`,
       cwd: "..",
-      env: { ACCOUNTABLE_API_PORT: String(E2E.api), ACCOUNTABLE_WEB_PORT: String(E2E.web) },
+      env: {
+        ACCOUNTABLE_API_PORT: String(E2E.api),
+        ACCOUNTABLE_WEB_PORT: String(E2E.web),
+      },
       reuseExistingServer: false,
       timeout: 60_000,
     },
@@ -110,7 +153,10 @@ export default defineConfig({
       command: frontend,
       url: `http://127.0.0.1:${E2E.scaleWeb}`,
       cwd: "..",
-      env: { ACCOUNTABLE_API_PORT: String(E2E.scaleApi), ACCOUNTABLE_WEB_PORT: String(E2E.scaleWeb) },
+      env: {
+        ACCOUNTABLE_API_PORT: String(E2E.scaleApi),
+        ACCOUNTABLE_WEB_PORT: String(E2E.scaleWeb),
+      },
       reuseExistingServer: false,
       timeout: 60_000,
     },
