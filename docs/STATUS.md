@@ -1,6 +1,6 @@
 The MVP in `docs/changes/mvp/plan.md` is built through Phase 5. Phase 6 (hardening and sign-off) is partly done; what remains is listed at the end.
 
-The MVP intent and plan now live in `docs/changes/mvp/`; `docs/spec.md` describes the whole product, and new changes have their own documentation folders.
+The MVP intent and plan now live in `docs/changes/mvp/`; `docs/spec.md` describes the whole product, and new changes have their own documentation folders. `AGENTS.md` points to `docs/STANDARDS.md`, and `docs/REVIEW.md` checks changes against it.
 
 ## How to run it
 
