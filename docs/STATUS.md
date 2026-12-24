@@ -19,6 +19,8 @@ npm run test:web       # Vitest only
 npm run test:e2e       # Playwright only
 ```
 
+GitHub Actions runs `.github/workflows/ci.yml` on every branch push. It scans the repository with Gitleaks before installing Node and uv, then runs `npm run check` and uploads the Playwright report if that check fails.
+
 The database is `data/accountable.db` (created and filled with sample data when it doesn't exist). `ACCOUNTABLE_DB` points the backend at another file. The end-to-end tests start their own backend, frontend and database files in `e2e/.data/`, plus a second app with about 10,000 records of each kind for the speed check.
 
 First run of the browser tests: `npx playwright install chromium firefox webkit` (and `npx playwright install chrome msedge` for the Chrome and Edge channels, which needs admin rights). The Playwright config checks which browsers can start. A missing Chrome or Edge runs on Playwright's Chromium instead, and a WebKit that can't start (missing system libraries) is skipped; each prints an `[e2e] WARNING`. Set `ACCOUNTABLE_E2E_STRICT=1` to make those errors, for CI where all four must run. The tests use ports 8100, 5273, 8200 and 5274, so stop any other test run first.
